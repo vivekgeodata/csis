@@ -4,6 +4,12 @@ import Icon from './Icon.astro';
 
 const { hero } = homeData;
 const defaultShape = hero.shapes[0];
+
+const headlineLines = [
+  { text: 'See it.', accent: 'cyan' },
+  { text: 'Try it.', accent: 'green' },
+  { text: 'Believe it.', accent: 'sun' },
+];
 ---
 
 <section
@@ -41,10 +47,29 @@ const defaultShape = hero.shapes[0];
 
   <div class="container hero-content">
     <div class="hero-copy">
-      <h1 id="hero-heading" data-reveal="lines">
-        <span class="reveal-line">See it.</span>
-        <span class="reveal-line">Try it.</span>
-        <span class="reveal-line">Believe it.</span>
+      <h1 id="hero-heading" class="hero-type-heading" aria-label="See it. Try it. Believe it.">
+        {
+          headlineLines.map((line) => (
+            <span class="type-line" data-accent={line.accent} aria-hidden="true">
+              {line.text.split(' ').map((word, wIdx) => (
+                <>
+                  {wIdx > 0 && <span class="type-space">&nbsp;</span>}
+                  <span class="type-word">
+                    {word.split('').map((ch) => (
+                      <span
+                        class:list={['type-char', { 'type-dot': ch === '.' }]}
+                        data-char={ch}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                </>
+              ))}
+            </span>
+          ))
+        }
+        <span class="type-caret" id="hero-type-caret" aria-hidden="true"></span>
       </h1>
       <p class="hero-supporting">{hero.supportingLine}</p>
 
@@ -56,30 +81,6 @@ const defaultShape = hero.shapes[0];
         <a href={hero.secondaryCta.href} class="btn btn-ghost-dark">
           {hero.secondaryCta.label}
         </a>
-      </div>
-
-      <div class="shape-controls" aria-label="Choose 3D science shape">
-        <div class="shape-buttons" role="group" aria-label="Interactive science model shapes">
-          {
-            hero.shapes.map((shape, idx) => (
-              <button
-                type="button"
-                class="shape-btn"
-                data-shape-btn={shape.id}
-                data-shape-accent={shape.accent}
-                data-shape-fact={shape.fact}
-                aria-pressed={idx === 0 ? 'true' : 'false'}
-              >
-                <span class="shape-dot" data-accent={shape.accent} aria-hidden="true" />
-                <span>{shape.label}</span>
-                <span class="shape-subject">{shape.subject}</span>
-              </button>
-            ))
-          }
-        </div>
-        <p class="shape-fact" id="hero-shape-fact" aria-live="polite">
-          {defaultShape.fact}
-        </p>
       </div>
     </div>
   </div>
@@ -194,8 +195,111 @@ const defaultShape = hero.shapes[0];
     color: var(--white);
   }
 
-  .reveal-line {
+  .hero-type-heading {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .type-line {
     display: block;
+  }
+
+  .type-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .type-space {
+    display: inline-block;
+    width: 0.24em;
+  }
+
+  .type-char {
+    display: inline-block;
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 260ms var(--ease-out),
+      color 200ms var(--ease-out),
+      text-shadow 240ms var(--ease-out);
+    will-change: transform, opacity;
+  }
+
+  .type-char.is-pending {
+    opacity: 0.14;
+    transform: translateY(6px) scale(0.9);
+  }
+
+  .type-char.is-spark {
+    opacity: 1;
+    color: var(--accent, var(--cyan));
+    transform: translateY(-6px) scale(1.1);
+    text-shadow: 0 0 22px var(--accent, var(--cyan));
+  }
+
+  .type-dot {
+    color: var(--accent, var(--cyan));
+    text-shadow: 0 0 18px var(--accent-soft, rgba(34, 211, 238, 0.45));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .type-char:hover {
+      color: var(--accent, var(--cyan));
+      transform: translateY(-4px) scale(1.12);
+      text-shadow: 0 0 18px var(--accent, var(--cyan));
+    }
+  }
+
+  .type-caret {
+    position: relative;
+    display: none;
+    width: 0;
+    height: 0.84em;
+    vertical-align: -0.06em;
+    pointer-events: none;
+  }
+
+  .type-caret.is-active {
+    display: inline-block;
+  }
+
+  .type-caret::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 3px;
+    background-color: var(--accent, var(--cyan));
+    box-shadow: 0 0 14px var(--accent, var(--cyan));
+  }
+
+  .type-caret.is-resting::after {
+    animation: hero-caret-blink 1s steps(1, end) infinite;
+  }
+
+  @keyframes hero-caret-blink {
+    0%, 54% {
+      opacity: 1;
+    }
+    55%, 100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .type-char,
+    .type-char.is-pending,
+    .type-char.is-spark {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+
+    .type-caret {
+      display: none !important;
+    }
   }
 
   .hero-supporting {
@@ -212,127 +316,161 @@ const defaultShape = hero.shapes[0];
     gap: 0.75rem;
   }
 
-  .shape-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-  }
-
-  .shape-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .shape-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0.4rem 0.85rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background-color: rgba(16, 22, 62, 0.72);
-    backdrop-filter: blur(8px);
-    color: var(--white);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
-  }
-
-  .shape-btn:hover {
-    border-color: var(--white);
-    background-color: rgba(24, 34, 92, 0.9);
-  }
-
-  .shape-btn[aria-pressed='true'] {
-    border-color: var(--accent, var(--cyan));
-    background-color: rgba(22, 30, 82, 0.95);
-    box-shadow: 0 0 0 1px var(--accent, var(--cyan));
-  }
-
-  .shape-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--accent, var(--cyan));
-  }
-
-  .shape-subject {
-    color: var(--on-dark-muted);
-    font-weight: 500;
-    font-size: 0.875rem;
-  }
-
-  .shape-fact {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--on-dark-muted);
-    max-width: 56ch;
-    min-height: 2.8em;
-  }
-
   @media (max-width: 460px) {
     .hero-copy h1 {
       font-size: 2.55rem;
-    }
-
-    .shape-subject {
-      display: none;
     }
   }
 </style>
 
 <script>
-  import type * as THREE from 'three';
-
   type ShapeId = 'atom' | 'dna' | 'galaxy' | 'mobius';
 
+  const SHAPE_CYCLE: ReadonlyArray<{ id: ShapeId; accent: string }> = [
+    { id: 'atom', accent: 'cyan' },
+    { id: 'dna', accent: 'green' },
+    { id: 'galaxy', accent: 'sun' },
+    { id: 'mobius', accent: 'violet' },
+  ];
+
   let cleanupHero: (() => void) | null = null;
+  let cleanupTypewriter: (() => void) | null = null;
+
+  function initHeroTypewriter() {
+    cleanupTypewriter?.();
+    cleanupTypewriter = null;
+
+    const heading = document.getElementById('hero-heading');
+    const caret = document.getElementById('hero-type-caret');
+    if (!heading || !caret) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      caret.classList.remove('is-active', 'is-resting');
+      return;
+    }
+
+    const lines = Array.from(heading.querySelectorAll<HTMLElement>('.type-line'));
+    const allChars = Array.from(heading.querySelectorAll<HTMLElement>('.type-char'));
+    if (lines.length === 0 || allChars.length === 0) return;
+
+    const glyphs = ['∆', 'λ', '∑', '∞', '×', '+'];
+    const timers: number[] = [];
+    let isHeadingVisible = true;
+    let runId = 0;
+
+    const clearTimers = () => {
+      while (timers.length > 0) {
+        const id = timers.pop();
+        if (id !== undefined) clearTimeout(id);
+      }
+    };
+
+    const schedule = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(fn, ms);
+      timers.push(id);
+    };
+
+    function playSweep() {
+      const activeRun = ++runId;
+      clearTimers();
+      caret!.classList.add('is-active');
+      caret!.classList.remove('is-resting');
+
+      allChars.forEach((ch) => {
+        ch.classList.add('is-pending');
+        ch.classList.remove('is-spark');
+        ch.textContent = ch.dataset.char || '';
+      });
+
+      const firstChar = lines[0]?.querySelector<HTMLElement>('.type-char');
+      if (firstChar && firstChar.parentElement) {
+        firstChar.parentElement.insertBefore(caret!, firstChar);
+      }
+
+      let offset = 60;
+      lines.forEach((line, lineIdx) => {
+        const lineChars = Array.from(line.querySelectorAll<HTMLElement>('.type-char'));
+        lineChars.forEach((ch, charIdx) => {
+          const stepDelay = offset + charIdx * 54;
+          schedule(() => {
+            if (activeRun !== runId) return;
+            const orig = ch.dataset.char || '';
+            ch.classList.remove('is-pending');
+            ch.classList.add('is-spark');
+            if (orig !== '.') {
+              ch.textContent = glyphs[(lineIdx * 5 + charIdx) % glyphs.length];
+            }
+            ch.after(caret!);
+
+            schedule(() => {
+              if (activeRun !== runId) return;
+              ch.textContent = orig;
+              schedule(() => {
+                if (activeRun !== runId) return;
+                ch.classList.remove('is-spark');
+              }, 95);
+            }, 46);
+          }, stepDelay);
+        });
+        offset += lineChars.length * 54 + 170;
+      });
+
+      schedule(() => {
+        if (activeRun !== runId) return;
+        caret!.classList.add('is-resting');
+      }, offset + 40);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isHeadingVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(heading);
+
+    const onClick = () => {
+      if (document.visibilityState === 'visible') playSweep();
+    };
+    heading.addEventListener('click', onClick);
+
+    // Start initial typewriter shortly after first paint so LCP stays instant
+    schedule(playSweep, 80);
+
+    const loopId = window.setInterval(() => {
+      if (isHeadingVisible && document.visibilityState === 'visible') {
+        playSweep();
+      }
+    }, 8000);
+
+    cleanupTypewriter = () => {
+      runId++;
+      clearTimers();
+      clearInterval(loopId);
+      observer.disconnect();
+      heading.removeEventListener('click', onClick);
+      allChars.forEach((ch) => {
+        ch.classList.remove('is-pending', 'is-spark');
+        ch.textContent = ch.dataset.char || '';
+      });
+      caret.classList.remove('is-active', 'is-resting');
+      heading.appendChild(caret);
+    };
+  }
 
   async function initHeroUniverse() {
+    initHeroTypewriter();
     cleanupHero?.();
     cleanupHero = null;
 
     const section = document.getElementById('hero-universe');
     const canvas = document.getElementById('hero-webgl-canvas') as HTMLCanvasElement | null;
     const stillAtom = document.getElementById('hero-still-atom');
-    const factEl = document.getElementById('hero-shape-fact');
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-shape-btn]'));
 
     if (!section || !canvas) return;
 
-    const shapeOrder: ShapeId[] = ['atom', 'dna', 'galaxy', 'mobius'];
-    let currentShapeIdx = 0;
-
-    function applyShapeUI(shapeId: ShapeId) {
-      const activeBtn = buttons.find((b) => b.dataset.shapeBtn === shapeId);
-      if (!activeBtn) return;
-      const accent = activeBtn.dataset.shapeAccent || 'cyan';
-      const fact = activeBtn.dataset.shapeFact || '';
-      section!.dataset.accent = accent;
-      if (factEl) factEl.textContent = fact;
-      buttons.forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.shapeBtn === shapeId));
-      });
-      currentShapeIdx = shapeOrder.indexOf(shapeId);
-    }
-
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Always bind shape buttons so text/accent switching works even without WebGL
-    let onShapeSelect: ((id: ShapeId) => void) | null = null;
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.shapeBtn as ShapeId | undefined;
-        if (!id) return;
-        applyShapeUI(id);
-        onShapeSelect?.(id);
-      });
-    });
-
     if (prefersReduced) {
       return;
     }
@@ -343,8 +481,18 @@ const defaultShape = hero.shapes[0];
       return;
     }
 
-    // Lazy-load Three.js after text is painted
-    await new Promise((r) => setTimeout(r, 40));
+    // Wait until text/LCP settles before importing and building the 3D particle universe
+    await new Promise<void>((resolve) => {
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      };
+      const done = () => setTimeout(resolve, 140);
+      if (typeof win.requestIdleCallback === 'function') {
+        win.requestIdleCallback(done, { timeout: 350 });
+      } else {
+        setTimeout(resolve, 180);
+      }
+    });
     if (!document.body.contains(canvas)) return;
 
     const THREE = await import('three');
@@ -366,19 +514,30 @@ const defaultShape = hero.shapes[0];
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 
-    // Shape generators returning Float32Array(COUNT * 3) + color arrays
-    const paletteMap: Record<ShapeId, [THREE.Color, THREE.Color]> = {
-      atom: [new THREE.Color('#22D3EE'), new THREE.Color('#5B3FE0')],
-      dna: [new THREE.Color('#5EE6A0'), new THREE.Color('#22D3EE')],
-      galaxy: [new THREE.Color('#FFC53D'), new THREE.Color('#FF7A70')],
-      mobius: [new THREE.Color('#A78BFA'), new THREE.Color('#22D3EE')],
+    // Zero-allocation RGB pairs for each shape
+    const paletteMap: Record<ShapeId, [[number, number, number], [number, number, number]]> = {
+      atom: [
+        [0.133, 0.827, 0.933],
+        [0.357, 0.247, 0.878],
+      ],
+      dna: [
+        [0.369, 0.902, 0.627],
+        [0.133, 0.827, 0.933],
+      ],
+      galaxy: [
+        [1.0, 0.773, 0.239],
+        [1.0, 0.478, 0.439],
+      ],
+      mobius: [
+        [0.655, 0.545, 0.98],
+        [0.133, 0.827, 0.933],
+      ],
     };
 
     function buildShape(shapeId: ShapeId): { pos: Float32Array; col: Float32Array } {
       const pos = new Float32Array(COUNT * 3);
       const col = new Float32Array(COUNT * 3);
       const [c1, c2] = paletteMap[shapeId];
-      const sun = new THREE.Color('#FFC53D');
 
       for (let i = 0; i < COUNT; i++) {
         const i3 = i * 3;
@@ -390,22 +549,20 @@ const defaultShape = hero.shapes[0];
 
         if (shapeId === 'atom') {
           if (t < 0.2) {
-            // Dense glowing nucleus
             const r = Math.cbrt(Math.random()) * 0.58;
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos(2 * Math.random() - 1);
             x = r * Math.sin(phi) * Math.cos(theta);
             y = r * Math.sin(phi) * Math.sin(theta);
             z = r * Math.cos(phi);
-            col[i3] = sun.r;
-            col[i3 + 1] = sun.g;
-            col[i3 + 2] = sun.b;
+            col[i3] = 1.0;
+            col[i3 + 1] = 0.773;
+            col[i3 + 2] = 0.239;
             pos[i3] = x;
             pos[i3 + 1] = y;
             pos[i3 + 2] = z;
             continue;
           } else {
-            // 3 tilted orbital rings + scattered energy shell
             const ringIdx = i % 3;
             const angle = Math.random() * Math.PI * 2;
             const rx = 2.65 + (Math.random() - 0.5) * 0.18;
@@ -439,7 +596,6 @@ const defaultShape = hero.shapes[0];
             y = h + (Math.random() - 0.5) * 0.08;
             mix = strand === 0 ? 0.1 : 0.85;
           } else {
-            // Base-pair rungs
             const rungCount = 18;
             const rungIdx = i % rungCount;
             const h = (rungIdx / (rungCount - 1)) * 4.8 - 2.4;
@@ -462,7 +618,6 @@ const defaultShape = hero.shapes[0];
           y = (Math.random() - 0.5) * (0.55 * Math.exp(-radius * 0.45) + 0.12);
           mix = Math.min(1, radius / 3.0);
         } else {
-          // Möbius strip
           const u = Math.random() * Math.PI * 2;
           const v = (Math.random() * 2 - 1) * 0.78;
           const R = 1.95;
@@ -477,23 +632,28 @@ const defaultShape = hero.shapes[0];
         pos[i3 + 1] = y;
         pos[i3 + 2] = z;
 
-        const c = c1.clone().lerp(c2, mix);
-        col[i3] = c.r;
-        col[i3 + 1] = c.g;
-        col[i3 + 2] = c.b;
+        col[i3] = c1[0] + (c2[0] - c1[0]) * mix;
+        col[i3 + 1] = c1[1] + (c2[1] - c1[1]) * mix;
+        col[i3 + 2] = c1[2] + (c2[2] - c1[2]) * mix;
       }
 
       return { pos, col };
     }
 
-    const shapes: Record<ShapeId, { pos: Float32Array; col: Float32Array }> = {
+    const shapes: Partial<Record<ShapeId, { pos: Float32Array; col: Float32Array }>> = {
       atom: buildShape('atom'),
-      dna: buildShape('dna'),
-      galaxy: buildShape('galaxy'),
-      mobius: buildShape('mobius'),
     };
+    function getShape(id: ShapeId): { pos: Float32Array; col: Float32Array } {
+      let s = shapes[id];
+      if (!s) {
+        s = buildShape(id);
+        shapes[id] = s;
+      }
+      return s;
+    }
 
     // Start scattered for 1.8s burst-in assembly
+    const atomShape = getShape('atom');
     const currentPos = new Float32Array(COUNT * 3);
     const currentCol = new Float32Array(COUNT * 3);
     const velocities = new Float32Array(COUNT * 3);
@@ -505,9 +665,9 @@ const defaultShape = hero.shapes[0];
       currentPos[i3] = r * Math.sin(ph) * Math.cos(th);
       currentPos[i3 + 1] = r * Math.sin(ph) * Math.sin(th);
       currentPos[i3 + 2] = r * Math.cos(ph);
-      currentCol[i3] = shapes.atom.col[i3];
-      currentCol[i3 + 1] = shapes.atom.col[i3 + 1];
-      currentCol[i3 + 2] = shapes.atom.col[i3 + 2];
+      currentCol[i3] = atomShape.col[i3];
+      currentCol[i3 + 1] = atomShape.col[i3 + 1];
+      currentCol[i3 + 2] = atomShape.col[i3 + 2];
     }
 
     const geometry = new THREE.BufferGeometry();
@@ -566,25 +726,23 @@ const defaultShape = hero.shapes[0];
 
     stillAtom?.classList.add('is-hidden');
 
+    let currentShapeIdx = 0;
     let targetShape: ShapeId = 'atom';
-    let pointerNdcX = 99;
-    let pointerNdcY = 99;
+    const pointerVec = new THREE.Vector2(99, 99);
     let pointerActive = false;
     let tiltTargetX = 0;
     let tiltTargetY = 0;
 
-    onShapeSelect = (id: ShapeId) => {
-      targetShape = id;
-      lastMorphSwap = performance.now();
-    };
+    const startTime = performance.now();
+    let activePhysicsUntil = startTime + 2400;
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      pointerNdcX = nx;
-      pointerNdcY = ny;
+      pointerVec.set(nx, ny);
       pointerActive = true;
+      activePhysicsUntil = performance.now() + 1400;
       if (window.innerWidth >= 900) {
         tiltTargetY = nx * 0.24;
         tiltTargetX = -ny * 0.16;
@@ -595,6 +753,7 @@ const defaultShape = hero.shapes[0];
       pointerActive = false;
       tiltTargetX = 0;
       tiltTargetY = 0;
+      activePhysicsUntil = performance.now() + 1400;
     };
 
     section.addEventListener('pointermove', onPointerMove);
@@ -602,8 +761,7 @@ const defaultShape = hero.shapes[0];
 
     let isVisible = true;
     let rafId: number | null = null;
-    let lastMorphSwap = performance.now();
-    const startTime = performance.now();
+    let lastMorphSwap = startTime;
     const raycaster = new THREE.Raycaster();
     const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
     const localPointer = new THREE.Vector3();
@@ -645,13 +803,14 @@ const defaultShape = hero.shapes[0];
         return;
       }
 
-      // Auto-cycle every 6 seconds
+      // Auto-cycle every 6 seconds between Atom -> DNA -> Galaxy -> Möbius
       if (now - lastMorphSwap >= 6000) {
-        currentShapeIdx = (currentShapeIdx + 1) % shapeOrder.length;
-        const nextId = shapeOrder[currentShapeIdx];
-        targetShape = nextId;
-        applyShapeUI(nextId);
+        currentShapeIdx = (currentShapeIdx + 1) % SHAPE_CYCLE.length;
+        const next = SHAPE_CYCLE[currentShapeIdx];
+        targetShape = next.id;
+        section!.dataset.accent = next.accent;
         lastMorphSwap = now;
+        activePhysicsUntil = now + 2600;
       }
 
       // Rotate gently + tilt toward pointer on desktop
@@ -660,66 +819,65 @@ const defaultShape = hero.shapes[0];
       group.rotation.x += (tiltTargetX - group.rotation.x) * 0.06;
       group.rotation.y += (tiltTargetY - group.rotation.y) * 0.06;
 
-      // Project pointer into local particle coordinates for swirl repulsion
-      let hasLocalPointer = false;
-      if (pointerActive) {
-        raycaster.setFromCamera(new THREE.Vector2(pointerNdcX, pointerNdcY), camera);
-        if (raycaster.ray.intersectPlane(plane, worldHit)) {
-          localPointer.copy(worldHit);
-          points.worldToLocal(localPointer);
-          hasLocalPointer = true;
-        }
-      }
-
-      const tData = shapes[targetShape];
-      const targetPos = tData.pos;
-      const targetCol = tData.col;
-
-      // First 1.8s uses brisk assembly spring, then smooth continuous spring
-      const elapsed = (now - startTime) / 1000;
-      const spring = elapsed < 1.8 ? 0.075 : 0.068;
-      const damping = 0.82;
-
-      for (let i = 0; i < COUNT; i++) {
-        const i3 = i * 3;
-        const px = currentPos[i3];
-        const py = currentPos[i3 + 1];
-        const pz = currentPos[i3 + 2];
-
-        let vx = (velocities[i3] + (targetPos[i3] - px) * spring) * damping;
-        let vy = (velocities[i3 + 1] + (targetPos[i3 + 1] - py) * spring) * damping;
-        let vz = (velocities[i3 + 2] + (targetPos[i3 + 2] - pz) * spring) * damping;
-
-        if (hasLocalPointer) {
-          const dx = px - localPointer.x;
-          const dy = py - localPointer.y;
-          const dz = pz - localPointer.z;
-          const distSq = dx * dx + dy * dy + dz * dz;
-          if (distSq < 1.85 && distSq > 0.0001) {
-            const dist = Math.sqrt(distSq);
-            const force = (1.36 - dist) * 0.14;
-            // Swirl tangentially + push outward
-            vx += (dx / dist - dy * 0.65) * force;
-            vy += (dy / dist + dx * 0.65) * force;
-            vz += (dz / dist) * force * 0.5;
+      if (pointerActive || now < activePhysicsUntil) {
+        let hasLocalPointer = false;
+        if (pointerActive) {
+          raycaster.setFromCamera(pointerVec, camera);
+          if (raycaster.ray.intersectPlane(plane, worldHit)) {
+            localPointer.copy(worldHit);
+            points.worldToLocal(localPointer);
+            hasLocalPointer = true;
           }
         }
 
-        velocities[i3] = vx;
-        velocities[i3 + 1] = vy;
-        velocities[i3 + 2] = vz;
+        const tData = getShape(targetShape);
+        const targetPos = tData.pos;
+        const targetCol = tData.col;
 
-        currentPos[i3] = px + vx;
-        currentPos[i3 + 1] = py + vy;
-        currentPos[i3 + 2] = pz + vz;
+        const elapsed = (now - startTime) / 1000;
+        const spring = elapsed < 1.8 ? 0.075 : 0.068;
+        const damping = 0.82;
 
-        currentCol[i3] += (targetCol[i3] - currentCol[i3]) * 0.07;
-        currentCol[i3 + 1] += (targetCol[i3 + 1] - currentCol[i3 + 1]) * 0.07;
-        currentCol[i3 + 2] += (targetCol[i3 + 2] - currentCol[i3 + 2]) * 0.07;
+        for (let i = 0; i < COUNT; i++) {
+          const i3 = i * 3;
+          const px = currentPos[i3];
+          const py = currentPos[i3 + 1];
+          const pz = currentPos[i3 + 2];
+
+          let vx = (velocities[i3] + (targetPos[i3] - px) * spring) * damping;
+          let vy = (velocities[i3 + 1] + (targetPos[i3 + 1] - py) * spring) * damping;
+          let vz = (velocities[i3 + 2] + (targetPos[i3 + 2] - pz) * spring) * damping;
+
+          if (hasLocalPointer) {
+            const dx = px - localPointer.x;
+            const dy = py - localPointer.y;
+            const dz = pz - localPointer.z;
+            const distSq = dx * dx + dy * dy + dz * dz;
+            if (distSq < 1.85 && distSq > 0.0001) {
+              const dist = Math.sqrt(distSq);
+              const force = (1.36 - dist) * 0.14;
+              vx += (dx / dist - dy * 0.65) * force;
+              vy += (dy / dist + dx * 0.65) * force;
+              vz += (dz / dist) * force * 0.5;
+            }
+          }
+
+          velocities[i3] = vx;
+          velocities[i3 + 1] = vy;
+          velocities[i3 + 2] = vz;
+
+          currentPos[i3] = px + vx;
+          currentPos[i3 + 1] = py + vy;
+          currentPos[i3 + 2] = pz + vz;
+
+          currentCol[i3] += (targetCol[i3] - currentCol[i3]) * 0.07;
+          currentCol[i3 + 1] += (targetCol[i3 + 1] - currentCol[i3 + 1]) * 0.07;
+          currentCol[i3 + 2] += (targetCol[i3 + 2] - currentCol[i3 + 2]) * 0.07;
+        }
+
+        posAttr.needsUpdate = true;
+        colAttr.needsUpdate = true;
       }
-
-      posAttr.needsUpdate = true;
-      colAttr.needsUpdate = true;
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(tick);
@@ -754,6 +912,8 @@ const defaultShape = hero.shapes[0];
 
   document.addEventListener('astro:page-load', initHeroUniverse);
   document.addEventListener('astro:before-swap', () => {
+    cleanupTypewriter?.();
+    cleanupTypewriter = null;
     cleanupHero?.();
     cleanupHero = null;
   });

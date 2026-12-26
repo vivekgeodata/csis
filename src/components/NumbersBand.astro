@@ -152,14 +152,36 @@ const circumference = 2 * Math.PI * radius;
     background: var(--accent-soft);
   }
 
+  .counter-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
   .counter-value {
     font-family: var(--font-heading);
-    font-size: var(--text-stat);
+    font-size: clamp(1.75rem, 1.35rem + 1.35vw, 2.35rem);
     font-weight: 800;
-    line-height: 1;
+    line-height: 1.05;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
     margin: 0 0 0.35rem;
+    transition: transform 280ms var(--ease-out), color 280ms var(--ease-out);
+  }
+
+  .counter-card.is-complete .counter-value {
+    animation: counter-settle 420ms var(--ease-out);
+  }
+
+  @keyframes counter-settle {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(1.045);
+    }
+    100% {
+      transform: scale(1);
+    }
   }
 
   .counter-label {
@@ -170,59 +192,97 @@ const circumference = 2 * Math.PI * radius;
 </style>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
+  let cleanupCounters: (() => void) | null = null;
 
   function setupCounters() {
+    cleanupCounters?.();
+    cleanupCounters = null;
+
     const section = document.querySelector<HTMLElement>('.numbers-section');
-    if (!section) return;
+    const grid = section?.querySelector<HTMLElement>('.counters-grid');
+    if (!section || !grid) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('.counter-card'));
     const values = Array.from(section.querySelectorAll<HTMLElement>('[data-counter-target]'));
     const rings = Array.from(section.querySelectorAll<SVGCircleElement>('.ring-progress'));
+    if (values.length === 0) return;
 
-    let triggered = false;
-    ScrollTrigger.create({
-      trigger: section,
-      start: 'top 80%',
-      once: true,
-      onEnter: () => {
-        if (triggered) return;
-        triggered = true;
+    // Reset visuals to 0 / empty ring before entering viewport so user sees full animation on arrival
+    values.forEach((el) => {
+      const suffix = el.dataset.counterSuffix || '';
+      el.textContent = `0${suffix}`;
+    });
+    rings.forEach((circle) => {
+      const circ = Number(circle.dataset.circumference || '339.29');
+      circle.style.strokeDashoffset = String(circ);
+    });
+
+    let hasAnimated = false;
+    let rafId: number | null = null;
+
+    function runAnimation() {
+      if (hasAnimated) return;
+      hasAnimated = true;
+
+      const duration = 2000;
+      const start = performance.now();
+
+      function step(now: number) {
+        const raw = Math.min(1, (now - start) / duration);
+        // Smooth ease-out cubic
+        const eased = 1 - Math.pow(1 - raw, 3);
 
         values.forEach((el) => {
           const target = Number(el.dataset.counterTarget || '0');
           const suffix = el.dataset.counterSuffix || '';
-          const state = { val: 0 };
-          gsap.to(state, {
-            val: target,
-            duration: 2,
-            ease: 'power2.out',
-            onUpdate: () => {
-              el.textContent = `${Math.round(state.val).toLocaleString('en-US')}${suffix}`;
-            },
-            onComplete: () => {
-              el.textContent = `${target.toLocaleString('en-US')}${suffix}`;
-            },
-          });
+          const current = Math.round(target * eased);
+          el.textContent = `${current.toLocaleString('en-US')}${suffix}`;
         });
 
         rings.forEach((circle) => {
-          const circ = Number(circle.dataset.circumference || '339');
+          const circ = Number(circle.dataset.circumference || '339.29');
           const targetOffset = Number(circle.dataset.targetOffset || '40');
-          gsap.fromTo(
-            circle,
-            { strokeDashoffset: circ },
-            { strokeDashoffset: targetOffset, duration: 2, ease: 'power2.out' }
-          );
+          const currentOffset = circ - (circ - targetOffset) * eased;
+          circle.style.strokeDashoffset = currentOffset.toFixed(2);
         });
+
+        if (raw < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = null;
+          cards.forEach((card) => card.classList.add('is-complete'));
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          runAnimation();
+        }
       },
-    });
+      { threshold: 0.25 }
+    );
+    observer.observe(grid);
+
+    cleanupCounters = () => {
+      observer.disconnect();
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
   }
 
   document.addEventListener('astro:page-load', setupCounters);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupCounters?.();
+    cleanupCounters = null;
+  });
 </script>

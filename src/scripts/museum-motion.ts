@@ -13,7 +13,6 @@ export function destroyMuseumMotion(): void {
     activeCtx.revert();
     activeCtx = null;
   }
-  ScrollTrigger.getAll().forEach((st) => st.kill());
   if (tickerCallback) {
     gsap.ticker.remove(tickerCallback);
     tickerCallback = null;
@@ -89,109 +88,127 @@ export function initMuseumMotion(): void {
     return;
   }
 
-  // Smooth scrolling via Lenis synced cleanly with ScrollTrigger (never hijacks scroll speed)
-  lenisInstance = new Lenis({
-    lerp: 0.11,
-    smoothWheel: true,
-    wheelMultiplier: 1,
-  });
-
-  lenisInstance.on('scroll', ScrollTrigger.update);
-  tickerCallback = (time: number) => {
-    lenisInstance?.raf(time * 1000);
-  };
-  gsap.ticker.add(tickerCallback);
-  gsap.ticker.lagSmoothing(0);
-
+  // Hero headline lines reveal immediately; schedule below-the-fold ScrollTriggers after first paint
   activeCtx = gsap.context(() => {
-    // 1. Headline line-by-line reveals (immediate for hero, scroll-triggered for inner sections)
-    document.querySelectorAll<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
+    document.querySelectorAll<HTMLElement>('.hero-universe [data-reveal="lines"], .page-hero [data-reveal="lines"]').forEach((el) => {
       const lines = el.querySelectorAll<HTMLElement>('.reveal-line');
       const targets = lines.length > 0 ? lines : [el];
-      const isHero = Boolean(el.closest('.hero-universe, .page-hero'));
       gsap.from(targets, {
-        y: 30,
+        y: 28,
         opacity: 0,
-        duration: 0.72,
-        stagger: 0.1,
+        duration: 0.68,
+        stagger: 0.09,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
-        scrollTrigger: isHero
-          ? undefined
-          : {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
       });
     });
+  });
 
-    // 2. Photo clip-mask reveals
-    document.querySelectorAll<HTMLElement>('[data-reveal="clip"]').forEach((el) => {
-      gsap.from(el, {
-        clipPath: 'inset(12% 0% 12% 0% round 18px)',
-        scale: 1.04,
-        duration: 0.85,
-        ease: 'power3.out',
-        clearProps: 'clipPath,transform',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          once: true,
-        },
-      });
+  requestAnimationFrame(() => {
+    if (prefersReduced) return;
+
+    // Smooth scrolling via Lenis synced cleanly with ScrollTrigger (never hijacks scroll speed)
+    lenisInstance = new Lenis({
+      lerp: 0.11,
+      smoothWheel: true,
+      wheelMultiplier: 1,
     });
 
-    // 3. Staggered groups
-    document.querySelectorAll<HTMLElement>('[data-reveal="stagger"]').forEach((group) => {
-      const children = Array.from(group.children) as HTMLElement[];
-      if (children.length === 0) return;
-      gsap.from(children, {
-        y: 26,
-        opacity: 0,
-        duration: 0.62,
-        stagger: 0.08,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: group,
-          start: 'top 95%',
-          once: true,
-        },
-      });
-    });
+    lenisInstance.on('scroll', ScrollTrigger.update);
+    tickerCallback = (time: number) => {
+      lenisInstance?.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(0);
 
-    // 4. Directional entrances for variety between sections
-    document.querySelectorAll<HTMLElement>('[data-reveal="slide-left"]').forEach((el) => {
-      gsap.from(el, {
-        x: -32,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+    activeCtx?.add(() => {
+      // 1. Section headline line-by-line reveals
+      document.querySelectorAll<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
+        if (el.closest('.hero-universe, .page-hero')) return;
+        const lines = el.querySelectorAll<HTMLElement>('.reveal-line');
+        const targets = lines.length > 0 ? lines : [el];
+        gsap.from(targets, {
+          y: 30,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 86%',
+            once: true,
+          },
+        });
       });
-    });
 
-    document.querySelectorAll<HTMLElement>('[data-reveal="slide-right"]').forEach((el) => {
-      gsap.from(el, {
-        x: 32,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+      // 2. Photo clip-mask reveals
+      document.querySelectorAll<HTMLElement>('[data-reveal="clip"]').forEach((el) => {
+        gsap.from(el, {
+          clipPath: 'inset(12% 0% 12% 0% round 18px)',
+          scale: 1.04,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'clipPath,transform',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            once: true,
+          },
+        });
       });
-    });
 
-    document.querySelectorAll<HTMLElement>('[data-reveal="zoom"]').forEach((el) => {
-      gsap.from(el, {
-        scale: 0.94,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+      // 3. Staggered groups
+      document.querySelectorAll<HTMLElement>('[data-reveal="stagger"]').forEach((group) => {
+        const children = Array.from(group.children) as HTMLElement[];
+        if (children.length === 0) return;
+        gsap.from(children, {
+          y: 26,
+          opacity: 0,
+          duration: 0.62,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 95%',
+            once: true,
+          },
+        });
+      });
+
+      // 4. Directional entrances for variety between sections
+      document.querySelectorAll<HTMLElement>('[data-reveal="slide-left"]').forEach((el) => {
+        gsap.from(el, {
+          x: -32,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-reveal="slide-right"]').forEach((el) => {
+        gsap.from(el, {
+          x: 32,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-reveal="zoom"]').forEach((el) => {
+        gsap.from(el, {
+          scale: 0.94,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+        });
       });
     });
   });
