@@ -1,0 +1,760 @@
+---
+import homeData from '../content/home.json';
+import Icon from './Icon.astro';
+
+const { hero } = homeData;
+const defaultShape = hero.shapes[0];
+---
+
+<section
+  class="hero-universe on-dark"
+  id="hero-universe"
+  data-accent={defaultShape.accent}
+  aria-labelledby="hero-heading"
+>
+  <!-- Static atom visual shown immediately before 3D loads, and permanently if reduced motion / no WebGL -->
+  <div class="hero-visual-layer" id="hero-visual-layer" aria-hidden="true">
+    <div class="hero-still-atom" id="hero-still-atom">
+      <svg viewBox="0 0 500 500" class="still-atom-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="atomCoreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#5B3FE0" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#080C28" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="250" cy="250" r="220" fill="url(#atomCoreGlow)" />
+        <g fill="none" stroke="#22D3EE" stroke-width="2" stroke-opacity="0.72">
+          <ellipse cx="250" cy="250" rx="190" ry="70" transform="rotate(-24 250 250)" />
+          <ellipse cx="250" cy="250" rx="190" ry="70" transform="rotate(36 250 250)" stroke="#A78BFA" />
+          <ellipse cx="250" cy="250" rx="190" ry="70" transform="rotate(96 250 250)" stroke="#5EE6A0" />
+        </g>
+        <circle cx="250" cy="250" r="24" fill="#FFC53D" />
+        <circle cx="250" cy="250" r="40" fill="#FFC53D" fill-opacity="0.22" />
+        <circle cx="424" cy="172" r="8" fill="#22D3EE" />
+        <circle cx="102" cy="142" r="8" fill="#A78BFA" />
+        <circle cx="230" cy="438" r="8" fill="#5EE6A0" />
+      </svg>
+    </div>
+    <canvas id="hero-webgl-canvas" class="hero-webgl-canvas"></canvas>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <h1 id="hero-heading" data-reveal="lines">
+        <span class="reveal-line">See it.</span>
+        <span class="reveal-line">Try it.</span>
+        <span class="reveal-line">Believe it.</span>
+      </h1>
+      <p class="hero-supporting">{hero.supportingLine}</p>
+
+      <div class="hero-actions">
+        <a href={hero.primaryCta.href} class="btn btn-sun">
+          {hero.primaryCta.label}
+          <Icon name="arrow-right" size={20} />
+        </a>
+        <a href={hero.secondaryCta.href} class="btn btn-ghost-dark">
+          {hero.secondaryCta.label}
+        </a>
+      </div>
+
+      <div class="shape-controls" aria-label="Choose 3D science shape">
+        <div class="shape-buttons" role="group" aria-label="Interactive science model shapes">
+          {
+            hero.shapes.map((shape, idx) => (
+              <button
+                type="button"
+                class="shape-btn"
+                data-shape-btn={shape.id}
+                data-shape-accent={shape.accent}
+                data-shape-fact={shape.fact}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="shape-dot" data-accent={shape.accent} aria-hidden="true" />
+                <span>{shape.label}</span>
+                <span class="shape-subject">{shape.subject}</span>
+              </button>
+            ))
+          }
+        </div>
+        <p class="shape-fact" id="hero-shape-fact" aria-live="polite">
+          {defaultShape.fact}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-universe {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: 5.5rem;
+    padding-bottom: var(--space-3);
+    overflow: hidden;
+    background:
+      radial-gradient(65% 55% at 78% 42%, var(--accent-soft, rgba(34, 211, 238, 0.16)), transparent 70%),
+      radial-gradient(50% 45% at 15% 85%, rgba(91, 63, 224, 0.18), transparent 72%),
+      var(--ink);
+    transition: background 500ms var(--ease-out);
+  }
+
+  @media (min-width: 900px) {
+    .hero-universe {
+      align-items: center;
+      padding-top: 6rem;
+      padding-bottom: var(--space-5);
+    }
+  }
+
+  .hero-visual-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: auto;
+  }
+
+  .hero-still-atom {
+    position: absolute;
+    top: 4.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(76vw, 310px);
+    aspect-ratio: 1;
+    opacity: 0.92;
+    transition: opacity 450ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  @media (min-width: 900px) {
+    .hero-still-atom {
+      top: 50%;
+      left: auto;
+      right: -4%;
+      transform: translateY(-50%);
+      width: min(52vw, 680px);
+    }
+  }
+
+  .hero-still-atom.is-hidden {
+    opacity: 0;
+  }
+
+  .still-atom-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-webgl-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    padding-top: 34svh;
+  }
+
+  @media (min-width: 900px) {
+    .hero-content {
+      padding-top: 0;
+    }
+  }
+
+  .hero-copy {
+    max-width: 680px;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    background: linear-gradient(90deg, rgba(8, 12, 40, 0.78) 0%, rgba(8, 12, 40, 0.55) 75%, transparent 100%);
+    padding: var(--space-2);
+    border-radius: var(--radius-panel);
+  }
+
+  @media (min-width: 900px) {
+    .hero-copy {
+      background: radial-gradient(ellipse at left center, rgba(8, 12, 40, 0.78) 0%, rgba(8, 12, 40, 0.25) 72%, transparent 100%);
+      padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    }
+  }
+
+  .hero-copy h1 {
+    font-size: var(--text-hero);
+    line-height: 0.96;
+    margin: 0;
+    color: var(--white);
+  }
+
+  .reveal-line {
+    display: block;
+  }
+
+  .hero-supporting {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    color: var(--on-dark-muted);
+    max-width: 44ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .shape-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .shape-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .shape-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: rgba(16, 22, 62, 0.72);
+    backdrop-filter: blur(8px);
+    color: var(--white);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .shape-btn:hover {
+    border-color: var(--white);
+    background-color: rgba(24, 34, 92, 0.9);
+  }
+
+  .shape-btn[aria-pressed='true'] {
+    border-color: var(--accent, var(--cyan));
+    background-color: rgba(22, 30, 82, 0.95);
+    box-shadow: 0 0 0 1px var(--accent, var(--cyan));
+  }
+
+  .shape-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent, var(--cyan));
+  }
+
+  .shape-subject {
+    color: var(--on-dark-muted);
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+
+  .shape-fact {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+    max-width: 56ch;
+    min-height: 2.8em;
+  }
+
+  @media (max-width: 460px) {
+    .hero-copy h1 {
+      font-size: 2.55rem;
+    }
+
+    .shape-subject {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import type * as THREE from 'three';
+
+  type ShapeId = 'atom' | 'dna' | 'galaxy' | 'mobius';
+
+  let cleanupHero: (() => void) | null = null;
+
+  async function initHeroUniverse() {
+    cleanupHero?.();
+    cleanupHero = null;
+
+    const section = document.getElementById('hero-universe');
+    const canvas = document.getElementById('hero-webgl-canvas') as HTMLCanvasElement | null;
+    const stillAtom = document.getElementById('hero-still-atom');
+    const factEl = document.getElementById('hero-shape-fact');
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-shape-btn]'));
+
+    if (!section || !canvas) return;
+
+    const shapeOrder: ShapeId[] = ['atom', 'dna', 'galaxy', 'mobius'];
+    let currentShapeIdx = 0;
+
+    function applyShapeUI(shapeId: ShapeId) {
+      const activeBtn = buttons.find((b) => b.dataset.shapeBtn === shapeId);
+      if (!activeBtn) return;
+      const accent = activeBtn.dataset.shapeAccent || 'cyan';
+      const fact = activeBtn.dataset.shapeFact || '';
+      section!.dataset.accent = accent;
+      if (factEl) factEl.textContent = fact;
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.shapeBtn === shapeId));
+      });
+      currentShapeIdx = shapeOrder.indexOf(shapeId);
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Always bind shape buttons so text/accent switching works even without WebGL
+    let onShapeSelect: ((id: ShapeId) => void) | null = null;
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.shapeBtn as ShapeId | undefined;
+        if (!id) return;
+        applyShapeUI(id);
+        onShapeSelect?.(id);
+      });
+    });
+
+    if (prefersReduced) {
+      return;
+    }
+
+    // Check WebGL availability cleanly before lazy-loading Three.js
+    const testGl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!testGl) {
+      return;
+    }
+
+    // Lazy-load Three.js after text is painted
+    await new Promise((r) => setTimeout(r, 40));
+    if (!document.body.contains(canvas)) return;
+
+    const THREE = await import('three');
+    if (!document.body.contains(canvas)) return;
+
+    const isMobile = window.innerWidth < 768;
+    const COUNT = isMobile ? 4000 : 12000;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(48, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
+    camera.position.set(0, 0, isMobile ? 9.5 : 8.2);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: false,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+
+    // Shape generators returning Float32Array(COUNT * 3) + color arrays
+    const paletteMap: Record<ShapeId, [THREE.Color, THREE.Color]> = {
+      atom: [new THREE.Color('#22D3EE'), new THREE.Color('#5B3FE0')],
+      dna: [new THREE.Color('#5EE6A0'), new THREE.Color('#22D3EE')],
+      galaxy: [new THREE.Color('#FFC53D'), new THREE.Color('#FF7A70')],
+      mobius: [new THREE.Color('#A78BFA'), new THREE.Color('#22D3EE')],
+    };
+
+    function buildShape(shapeId: ShapeId): { pos: Float32Array; col: Float32Array } {
+      const pos = new Float32Array(COUNT * 3);
+      const col = new Float32Array(COUNT * 3);
+      const [c1, c2] = paletteMap[shapeId];
+      const sun = new THREE.Color('#FFC53D');
+
+      for (let i = 0; i < COUNT; i++) {
+        const i3 = i * 3;
+        const t = i / COUNT;
+        let x = 0;
+        let y = 0;
+        let z = 0;
+        let mix = (i % 7) / 6;
+
+        if (shapeId === 'atom') {
+          if (t < 0.2) {
+            // Dense glowing nucleus
+            const r = Math.cbrt(Math.random()) * 0.58;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            x = r * Math.sin(phi) * Math.cos(theta);
+            y = r * Math.sin(phi) * Math.sin(theta);
+            z = r * Math.cos(phi);
+            col[i3] = sun.r;
+            col[i3 + 1] = sun.g;
+            col[i3 + 2] = sun.b;
+            pos[i3] = x;
+            pos[i3 + 1] = y;
+            pos[i3 + 2] = z;
+            continue;
+          } else {
+            // 3 tilted orbital rings + scattered energy shell
+            const ringIdx = i % 3;
+            const angle = Math.random() * Math.PI * 2;
+            const rx = 2.65 + (Math.random() - 0.5) * 0.18;
+            const ry = 0.92 + (Math.random() - 0.5) * 0.14;
+            const lx = Math.cos(angle) * rx;
+            const ly = Math.sin(angle) * ry;
+            const lz = (Math.random() - 0.5) * 0.16;
+
+            const tiltZ = (ringIdx * Math.PI) / 3;
+            const tiltX = 0.48 + ringIdx * 0.35;
+            const cosZ = Math.cos(tiltZ);
+            const sinZ = Math.sin(tiltZ);
+            const rx1 = lx * cosZ - ly * sinZ;
+            const ry1 = lx * sinZ + ly * cosZ;
+            const cosX = Math.cos(tiltX);
+            const sinX = Math.sin(tiltX);
+            x = rx1;
+            y = ry1 * cosX - lz * sinX;
+            z = ry1 * sinX + lz * cosX;
+            mix = ringIdx / 2;
+          }
+        } else if (shapeId === 'dna') {
+          const turns = 2.8;
+          if (t < 0.72) {
+            const strand = i % 2 === 0 ? 0 : Math.PI;
+            const h = (t / 0.72) * 5.2 - 2.6;
+            const ang = (h + 2.6) * turns + strand;
+            const rad = 1.15 + (Math.random() - 0.5) * 0.14;
+            x = Math.cos(ang) * rad;
+            z = Math.sin(ang) * rad;
+            y = h + (Math.random() - 0.5) * 0.08;
+            mix = strand === 0 ? 0.1 : 0.85;
+          } else {
+            // Base-pair rungs
+            const rungCount = 18;
+            const rungIdx = i % rungCount;
+            const h = (rungIdx / (rungCount - 1)) * 4.8 - 2.4;
+            const ang = (h + 2.6) * turns;
+            const frac = Math.random() * 2 - 1;
+            x = Math.cos(ang) * 1.12 * frac;
+            z = Math.sin(ang) * 1.12 * frac;
+            y = h + (Math.random() - 0.5) * 0.05;
+            mix = 0.5;
+          }
+        } else if (shapeId === 'galaxy') {
+          const arms = 3;
+          const arm = i % arms;
+          const radius = Math.pow(Math.random(), 0.75) * 3.1;
+          const spin = radius * 1.55;
+          const branch = (arm / arms) * Math.PI * 2;
+          const scatter = (Math.random() - 0.5) * (0.35 + radius * 0.15);
+          x = Math.cos(branch + spin) * radius + scatter;
+          z = Math.sin(branch + spin) * radius + scatter;
+          y = (Math.random() - 0.5) * (0.55 * Math.exp(-radius * 0.45) + 0.12);
+          mix = Math.min(1, radius / 3.0);
+        } else {
+          // Möbius strip
+          const u = Math.random() * Math.PI * 2;
+          const v = (Math.random() * 2 - 1) * 0.78;
+          const R = 1.95;
+          const halfU = u * 0.5;
+          x = (R + v * Math.cos(halfU)) * Math.cos(u);
+          z = (R + v * Math.cos(halfU)) * Math.sin(u);
+          y = v * Math.sin(halfU) * 1.35;
+          mix = (v + 0.78) / 1.56;
+        }
+
+        pos[i3] = x;
+        pos[i3 + 1] = y;
+        pos[i3 + 2] = z;
+
+        const c = c1.clone().lerp(c2, mix);
+        col[i3] = c.r;
+        col[i3 + 1] = c.g;
+        col[i3 + 2] = c.b;
+      }
+
+      return { pos, col };
+    }
+
+    const shapes: Record<ShapeId, { pos: Float32Array; col: Float32Array }> = {
+      atom: buildShape('atom'),
+      dna: buildShape('dna'),
+      galaxy: buildShape('galaxy'),
+      mobius: buildShape('mobius'),
+    };
+
+    // Start scattered for 1.8s burst-in assembly
+    const currentPos = new Float32Array(COUNT * 3);
+    const currentCol = new Float32Array(COUNT * 3);
+    const velocities = new Float32Array(COUNT * 3);
+    for (let i = 0; i < COUNT; i++) {
+      const i3 = i * 3;
+      const r = 6 + Math.random() * 5;
+      const th = Math.random() * Math.PI * 2;
+      const ph = Math.acos(2 * Math.random() - 1);
+      currentPos[i3] = r * Math.sin(ph) * Math.cos(th);
+      currentPos[i3 + 1] = r * Math.sin(ph) * Math.sin(th);
+      currentPos[i3 + 2] = r * Math.cos(ph);
+      currentCol[i3] = shapes.atom.col[i3];
+      currentCol[i3 + 1] = shapes.atom.col[i3 + 1];
+      currentCol[i3 + 2] = shapes.atom.col[i3 + 2];
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    const posAttr = new THREE.BufferAttribute(currentPos, 3);
+    const colAttr = new THREE.BufferAttribute(currentCol, 3);
+    geometry.setAttribute('position', posAttr);
+    geometry.setAttribute('color', colAttr);
+
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uSize: { value: isMobile ? 16.0 : 18.0 },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      },
+      vertexShader: `
+        attribute vec3 color;
+        varying vec3 vColor;
+        uniform float uSize;
+        uniform float uPixelRatio;
+        void main() {
+          vColor = color;
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = uSize * uPixelRatio * (1.0 / max(1.5, -mvPosition.z));
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        void main() {
+          float d = distance(gl_PointCoord, vec2(0.5));
+          if (d > 0.5) discard;
+          float strength = pow(1.0 - d * 2.0, 1.8);
+          gl_FragColor = vec4(vColor, strength * 0.92);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+
+    const points = new THREE.Points(geometry, material);
+    const group = new THREE.Group();
+    group.add(points);
+    scene.add(group);
+
+    function positionGroup() {
+      const w = canvas!.clientWidth;
+      if (w >= 900) {
+        group.position.set(2.35, 0.05, 0);
+        group.scale.setScalar(1.22);
+      } else {
+        group.position.set(0, 1.55, 0);
+        group.scale.setScalar(0.84);
+      }
+    }
+    positionGroup();
+
+    stillAtom?.classList.add('is-hidden');
+
+    let targetShape: ShapeId = 'atom';
+    let pointerNdcX = 99;
+    let pointerNdcY = 99;
+    let pointerActive = false;
+    let tiltTargetX = 0;
+    let tiltTargetY = 0;
+
+    onShapeSelect = (id: ShapeId) => {
+      targetShape = id;
+      lastMorphSwap = performance.now();
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointerNdcX = nx;
+      pointerNdcY = ny;
+      pointerActive = true;
+      if (window.innerWidth >= 900) {
+        tiltTargetY = nx * 0.24;
+        tiltTargetX = -ny * 0.16;
+      }
+    };
+
+    const onPointerLeave = () => {
+      pointerActive = false;
+      tiltTargetX = 0;
+      tiltTargetY = 0;
+    };
+
+    section.addEventListener('pointermove', onPointerMove);
+    section.addEventListener('pointerleave', onPointerLeave);
+
+    let isVisible = true;
+    let rafId: number | null = null;
+    let lastMorphSwap = performance.now();
+    const startTime = performance.now();
+    const raycaster = new THREE.Raycaster();
+    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const localPointer = new THREE.Vector3();
+    const worldHit = new THREE.Vector3();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) startAnim();
+        else stopAnim();
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(section);
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') stopAnim();
+      else startAnim();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    const onResize = () => {
+      if (!canvas) return;
+      const w = canvas.clientWidth;
+      const h = Math.max(1, canvas.clientHeight);
+      camera.aspect = w / h;
+      camera.position.z = w < 768 ? 9.5 : 8.2;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      material.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+      positionGroup();
+    };
+    window.addEventListener('resize', onResize);
+
+    function tick(now: number) {
+      if (!isVisible || document.visibilityState === 'hidden') {
+        rafId = null;
+        return;
+      }
+
+      // Auto-cycle every 6 seconds
+      if (now - lastMorphSwap >= 6000) {
+        currentShapeIdx = (currentShapeIdx + 1) % shapeOrder.length;
+        const nextId = shapeOrder[currentShapeIdx];
+        targetShape = nextId;
+        applyShapeUI(nextId);
+        lastMorphSwap = now;
+      }
+
+      // Rotate gently + tilt toward pointer on desktop
+      points.rotation.y += 0.0032;
+      points.rotation.x = Math.sin(now * 0.0004) * 0.14;
+      group.rotation.x += (tiltTargetX - group.rotation.x) * 0.06;
+      group.rotation.y += (tiltTargetY - group.rotation.y) * 0.06;
+
+      // Project pointer into local particle coordinates for swirl repulsion
+      let hasLocalPointer = false;
+      if (pointerActive) {
+        raycaster.setFromCamera(new THREE.Vector2(pointerNdcX, pointerNdcY), camera);
+        if (raycaster.ray.intersectPlane(plane, worldHit)) {
+          localPointer.copy(worldHit);
+          points.worldToLocal(localPointer);
+          hasLocalPointer = true;
+        }
+      }
+
+      const tData = shapes[targetShape];
+      const targetPos = tData.pos;
+      const targetCol = tData.col;
+
+      // First 1.8s uses brisk assembly spring, then smooth continuous spring
+      const elapsed = (now - startTime) / 1000;
+      const spring = elapsed < 1.8 ? 0.075 : 0.068;
+      const damping = 0.82;
+
+      for (let i = 0; i < COUNT; i++) {
+        const i3 = i * 3;
+        const px = currentPos[i3];
+        const py = currentPos[i3 + 1];
+        const pz = currentPos[i3 + 2];
+
+        let vx = (velocities[i3] + (targetPos[i3] - px) * spring) * damping;
+        let vy = (velocities[i3 + 1] + (targetPos[i3 + 1] - py) * spring) * damping;
+        let vz = (velocities[i3 + 2] + (targetPos[i3 + 2] - pz) * spring) * damping;
+
+        if (hasLocalPointer) {
+          const dx = px - localPointer.x;
+          const dy = py - localPointer.y;
+          const dz = pz - localPointer.z;
+          const distSq = dx * dx + dy * dy + dz * dz;
+          if (distSq < 1.85 && distSq > 0.0001) {
+            const dist = Math.sqrt(distSq);
+            const force = (1.36 - dist) * 0.14;
+            // Swirl tangentially + push outward
+            vx += (dx / dist - dy * 0.65) * force;
+            vy += (dy / dist + dx * 0.65) * force;
+            vz += (dz / dist) * force * 0.5;
+          }
+        }
+
+        velocities[i3] = vx;
+        velocities[i3 + 1] = vy;
+        velocities[i3 + 2] = vz;
+
+        currentPos[i3] = px + vx;
+        currentPos[i3 + 1] = py + vy;
+        currentPos[i3 + 2] = pz + vz;
+
+        currentCol[i3] += (targetCol[i3] - currentCol[i3]) * 0.07;
+        currentCol[i3 + 1] += (targetCol[i3 + 1] - currentCol[i3 + 1]) * 0.07;
+        currentCol[i3 + 2] += (targetCol[i3 + 2] - currentCol[i3 + 2]) * 0.07;
+      }
+
+      posAttr.needsUpdate = true;
+      colAttr.needsUpdate = true;
+
+      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startAnim() {
+      if (!isVisible || document.visibilityState === 'hidden') return;
+      if (rafId === null) rafId = requestAnimationFrame(tick);
+    }
+
+    function stopAnim() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    startAnim();
+
+    cleanupHero = () => {
+      stopAnim();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('resize', onResize);
+      section.removeEventListener('pointermove', onPointerMove);
+      section.removeEventListener('pointerleave', onPointerLeave);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+    };
+  }
+
+  document.addEventListener('astro:page-load', initHeroUniverse);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupHero?.();
+    cleanupHero = null;
+  });
+</script>

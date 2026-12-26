@@ -1,0 +1,120 @@
+---
+import LabDiagram from './LabDiagram.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  breadcrumbLabel: string;
+  accent?: string;
+  diagram?: string;
+}
+
+const {
+  title,
+  lead,
+  breadcrumbLabel,
+  accent = 'cyan',
+  diagram = 'atom',
+} = Astro.props;
+---
+
+<section class="page-hero on-dark" data-accent={accent} aria-labelledby="page-title">
+  <div class="container page-hero-grid">
+    <div class="page-hero-copy">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{breadcrumbLabel}</span>
+      </nav>
+      <h1 id="page-title" data-reveal="lines">
+        <span class="reveal-line">{title}</span>
+      </h1>
+      <p class="page-lead">{lead}</p>
+    </div>
+
+    <div class="page-hero-visual" aria-hidden="true">
+      <div class="hero-orbit-badge">
+        <LabDiagram type={diagram} size={84} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding-top: 7.5rem;
+    padding-bottom: var(--space-5);
+    overflow: hidden;
+    background:
+      radial-gradient(55% 80% at 88% 35%, var(--accent-soft, rgba(34, 211, 238, 0.2)), transparent 70%),
+      radial-gradient(45% 70% at 12% 85%, rgba(91, 63, 224, 0.24), transparent 72%),
+      var(--ink);
+    border-bottom: 1px solid var(--ink-border);
+  }
+
+  .page-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .page-hero-grid {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-5);
+    }
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent, var(--cyan));
+  }
+
+  .page-hero h1 {
+    color: var(--white);
+    margin-bottom: var(--space-2);
+  }
+
+  .page-lead {
+    font-size: var(--text-lead);
+    color: var(--on-dark-muted);
+    max-width: 60ch;
+    margin-bottom: 0;
+  }
+
+  .page-hero-visual {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .page-hero-visual {
+      justify-content: flex-end;
+    }
+  }
+
+  .hero-orbit-badge {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent, var(--cyan));
+    background: radial-gradient(circle, var(--accent-soft), rgba(16, 22, 62, 0.85));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 42px var(--accent-soft);
+  }
+</style>

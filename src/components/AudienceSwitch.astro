@@ -1,0 +1,281 @@
+---
+import homeData from '../content/home.json';
+import Icon from './Icon.astro';
+
+const { audiences } = homeData;
+---
+
+<section class="section section-ink on-dark audience-section" aria-labelledby="who-heading">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="who-heading" data-reveal="lines">
+        <span class="reveal-line">Who is coming?</span>
+      </h2>
+      <p class="section-lead">Pick your perspective to morph the visitor guide for schools, parents, or students.</p>
+    </div>
+
+    <div class="audience-museum" data-audience-switch data-active-accent={audiences[0].accent}>
+      <div class="audience-choices" role="tablist" aria-label="Visitor role">
+        {
+          audiences.map((group, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${group.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${group.id}`}
+              tabindex={idx === 0 ? 0 : -1}
+              class="choice-card tilt-card"
+              data-audience-tab={group.id}
+              data-accent={group.accent}
+            >
+              <span class="choice-illustration" aria-hidden="true">
+                {group.id === 'schools' && (
+                  <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 34L40 16l28 18v30H12V34z" />
+                    <path d="M32 64V44h16v20" />
+                    <circle cx="40" cy="30" r="4" fill="currentColor" />
+                  </svg>
+                )}
+                {group.id === 'parents' && (
+                  <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="28" cy="26" r="8" />
+                    <circle cx="52" cy="32" r="6" />
+                    <path d="M14 60c0-10 8-16 14-16s14 6 14 16" />
+                    <path d="M40 60c0-8 6-13 12-13s12 5 12 13" />
+                  </svg>
+                )}
+                {group.id === 'students' && (
+                  <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M32 14h16M34 14v16L18 58a4 4 0 0 0 3.5 6h37a4 4 0 0 0 3.5-6L46 30V14" />
+                    <circle cx="38" cy="48" r="3.5" fill="currentColor" />
+                    <circle cx="47" cy="42" r="2.5" fill="currentColor" />
+                  </svg>
+                )}
+              </span>
+              <span class="choice-label">{group.label}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="audience-stage" id="audience-stage" data-accent={audiences[0].accent}>
+        {
+          audiences.map((group, idx) => (
+            <div
+              role="tabpanel"
+              id={`panel-${group.id}`}
+              aria-labelledby={`tab-${group.id}`}
+              hidden={idx !== 0}
+              class="audience-panel"
+              data-audience-panel={group.id}
+              data-accent={group.accent}
+            >
+              <div class="audience-panel-grid">
+                <div class="audience-intro">
+                  <h3>{group.heading}</h3>
+                  <p>{group.summary}</p>
+                  <div class="cluster audience-actions">
+                    <a href={group.actionHref} class="btn btn-sun">
+                      {group.actionLabel}
+                      <Icon name="arrow-right" size={18} />
+                    </a>
+                    <a href={group.secondaryHref} class="btn btn-ghost-dark">
+                      {group.secondaryLabel}
+                    </a>
+                  </div>
+                </div>
+
+                <ul class="audience-highlights">
+                  {group.highlights.map((item) => (
+                    <li class="highlight-item">
+                      <strong>{item.title}</strong>
+                      <span>{item.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .audience-section {
+    border-top: 1px solid var(--ink-border);
+  }
+
+  .audience-choices {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  @media (min-width: 680px) {
+    .audience-choices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .choice-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 76px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-panel);
+    border: 1.5px solid var(--ink-border);
+    background-color: var(--ink-elevated);
+    color: var(--white);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+
+  .choice-card:hover {
+    border-color: var(--accent, var(--cyan));
+  }
+
+  .choice-card[aria-selected='true'] {
+    border-color: var(--accent, var(--cyan));
+    background: linear-gradient(135deg, var(--accent-soft), var(--ink-card));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .choice-illustration {
+    width: 48px;
+    height: 48px;
+    color: var(--accent, var(--cyan));
+    flex-shrink: 0;
+  }
+
+  .choice-label {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .audience-stage {
+    border-radius: var(--radius-panel);
+    padding: var(--space-3);
+    border: 1.5px solid var(--accent, var(--cyan));
+    background:
+      radial-gradient(65% 80% at 90% 10%, var(--accent-soft, rgba(34, 211, 238, 0.14)), transparent 70%),
+      var(--ink-elevated);
+    transition: border-color 320ms var(--ease-out), background 320ms var(--ease-out);
+  }
+
+  @media (min-width: 768px) {
+    .audience-stage {
+      padding: var(--space-5);
+    }
+  }
+
+  .audience-panel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 900px) {
+    .audience-panel-grid {
+      grid-template-columns: 1fr 1.05fr;
+      gap: var(--space-5);
+      align-items: start;
+    }
+  }
+
+  .audience-actions {
+    margin-top: var(--space-3);
+  }
+
+  .audience-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .highlight-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-control);
+    background-color: rgba(8, 12, 40, 0.55);
+    border-left: 4px solid var(--accent, var(--cyan));
+  }
+
+  .highlight-item span {
+    color: var(--on-dark-muted);
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  function setupAudienceSwitch() {
+    const root = document.querySelector<HTMLElement>('[data-audience-switch]');
+    const stage = document.getElementById('audience-stage');
+    if (!root || !stage) return;
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-audience-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-audience-panel]'));
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function activate(id: string, focusTab = false) {
+      let nextAccent = 'cyan';
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.audienceTab === id;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected) {
+          nextAccent = tab.dataset.accent || 'cyan';
+          if (focusTab) tab.focus();
+        }
+      });
+
+      stage!.dataset.accent = nextAccent;
+
+      panels.forEach((panel) => {
+        const match = panel.dataset.audiencePanel === id;
+        panel.hidden = !match;
+        if (match && !prefersReduced) {
+          gsap.fromTo(
+            panel,
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.audienceTab) activate(tab.dataset.audienceTab);
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        let nextIdx = -1;
+        if (event.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') nextIdx = 0;
+        if (event.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== -1) {
+          event.preventDefault();
+          const id = tabs[nextIdx].dataset.audienceTab;
+          if (id) activate(id, true);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupAudienceSwitch);
+</script>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import ClickToLoadMap from '../components/ClickToLoadMap.astro';
+import siteData from '../content/site.json';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Contact — Centre for Science in Society (C-SiS), CUSAT"
+  description="Tap-to-call numbers, email, campus address, and click-to-load map for the Centre for Science in Society (C-SiS), Cochin University of Science and Technology, Kochi."
+>
+  <PageBanner
+    title="Contact the centre"
+    lead={siteData.contact.contactPrompt}
+    breadcrumbLabel="Contact"
+    accent="cyan"
+    diagram="orbit"
+  />
+
+  <section class="section section-light" aria-labelledby="contact-tiles-heading">
+    <div class="container">
+      <h2 id="contact-tiles-heading" class="sr-only">Direct phone, email, and address tiles</h2>
+
+      <div class="contact-tiles" data-reveal="stagger">
+        {
+          siteData.contact.phones.map((phone, idx) => (
+            <a
+              href={phone.href}
+              class="contact-tile panel-dark on-dark tilt-card"
+              data-accent={idx === 0 ? 'cyan' : 'violet'}
+            >
+              <span class="tile-icon" aria-hidden="true">
+                <Icon name="phone-call" size={28} />
+              </span>
+              <span class="tile-label">Call C-SiS Office {idx + 1}</span>
+              <span class="tile-value">{phone.display}</span>
+            </a>
+          ))
+        }
+
+        <a
+          href={`mailto:${siteData.contact.email}`}
+          class="contact-tile panel-dark on-dark tilt-card"
+          data-accent="sun"
+        >
+          <span class="tile-icon" aria-hidden="true">
+            <Icon name="mail" size={28} />
+          </span>
+          <span class="tile-label">Email the centre</span>
+          <span class="tile-value">{siteData.contact.email}</span>
+        </a>
+      </div>
+
+      <div class="grid-12 contact-details-grid">
+        <div class="col-span-12 lg-col-6 panel-light stack-md" data-reveal="slide-left">
+          <h3>Campus address &amp; fax</h3>
+          <p><strong>Address:</strong> {siteData.contact.address}</p>
+          <p><strong>Fax:</strong> {siteData.contact.fax}</p>
+
+          <hr class="contact-divider" />
+
+          <h3>When contacting us for a visit</h3>
+          <ul>
+            <li>Share your school or institution name and preferred programme (ODAP, STDP, YSF, or teacher workshops).</li>
+            <li>Include approximate student numbers and class range (classes 4 to 10).</li>
+            <li>Confirm current dates, fees, and Money Order remittance details directly with the office.</li>
+          </ul>
+        </div>
+
+        <div class="col-span-12 lg-col-6" data-reveal="slide-right">
+          <ClickToLoadMap />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-tiles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .contact-tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .contact-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 132px;
+    text-decoration: none !important;
+    border: 1.5px solid var(--accent, var(--cyan));
+    background:
+      radial-gradient(80% 80% at 95% 5%, var(--accent-soft), transparent 70%),
+      var(--ink);
+  }
+
+  .tile-icon {
+    color: var(--accent, var(--cyan));
+  }
+
+  .tile-label {
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+    font-weight: 600;
+  }
+
+  .tile-value {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    font-weight: 800;
+    color: var(--white);
+    word-break: break-word;
+  }
+
+  .contact-details-grid {
+    align-items: start;
+  }
+
+  .contact-divider {
+    border: 0;
+    border-top: 1px solid var(--light-border);
+    margin: var(--space-1) 0;
+  }
+</style>

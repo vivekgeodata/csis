@@ -1,0 +1,38 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 20, class: className = '', label } = Astro.props;
+
+const iconPath = path.resolve(process.cwd(), 'node_modules/lucide-static/icons', `${name}.svg`);
+let svgMarkup = '';
+if (fs.existsSync(iconPath)) {
+  svgMarkup = fs.readFileSync(iconPath, 'utf-8');
+  svgMarkup = svgMarkup
+    .replace(/width="24"/, `width="${size}"`)
+    .replace(/height="24"/, `height="${size}"`)
+    .replace(
+      /<svg/,
+      `<svg class="lucide-icon ${className}" ${
+        label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'
+      } focusable="false"`
+    );
+}
+---
+
+<Fragment set:html={svgMarkup} />
+
+<style is:global>
+  .lucide-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+</style>

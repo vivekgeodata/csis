@@ -1,0 +1,188 @@
+{
+  "hero": {
+    "headline": "See it. Try it. Believe it.",
+    "supportingLine": "Hands-on science for school students and teachers at CUSAT, since 1991.",
+    "primaryCta": { "label": "Explore programmes", "href": "/programmes" },
+    "secondaryCta": { "label": "Contact the centre", "href": "/contact" },
+    "shapes": [
+      {
+        "id": "atom",
+        "label": "Atom",
+        "subject": "Physics",
+        "accent": "cyan",
+        "fact": "Electrons orbit a dense nucleus—just like school students exploring forces and matter inside the Physics Lab."
+      },
+      {
+        "id": "dna",
+        "label": "DNA helix",
+        "subject": "Biology",
+        "accent": "green",
+        "fact": "Two coiled strands carry life's code—students examine cells, stomata, and living specimens in the Biology Lab."
+      },
+      {
+        "id": "galaxy",
+        "label": "Spiral galaxy",
+        "subject": "Astronomy",
+        "accent": "sun",
+        "fact": "Gravity shapes billions of stars into sweeping arms—explored with telescopes and sky models in the Astro Lab."
+      },
+      {
+        "id": "mobius",
+        "label": "Möbius strip",
+        "subject": "Maths",
+        "accent": "violet",
+        "fact": "A single continuous surface with only one side—tactile geometry brought to life in the Maths Lab."
+      }
+    ]
+  },
+  "impact": {
+    "heading": "Three decades of curiosity at CUSAT",
+    "sinceLabel": "Since 1991",
+    "note": "Values reflect the statistics displayed on the centre's published counters; confirm pairings directly with C-SiS.",
+    "metrics": [
+      {
+        "id": "students-visited",
+        "target": 235000,
+        "display": "235,000+",
+        "suffix": "+",
+        "label": "Students visited",
+        "accent": "cyan"
+      },
+      {
+        "id": "teachers-accompanied",
+        "target": 3200,
+        "display": "3,200+",
+        "suffix": "+",
+        "label": "Teachers accompanied",
+        "accent": "coral"
+      },
+      {
+        "id": "schools-visited",
+        "target": 11500,
+        "display": "11,500+",
+        "suffix": "+",
+        "label": "Schools visited",
+        "accent": "violet"
+      },
+      {
+        "id": "stdp-students",
+        "target": 1410,
+        "display": "1,410+",
+        "suffix": "+",
+        "label": "STDP students since 2016",
+        "accent": "sun"
+      }
+    ]
+  },
+  "audiences": [
+    {
+      "id": "schools",
+      "label": "Schools",
+      "accent": "cyan",
+      "heading": "Bring a batch of students or join teacher training",
+      "summary": "Schools across Kerala visit C-SiS for full-day See & Believe lab sessions (ODAP), annual KSCSTE Sasthra Poshini training, and Nature Brigade clubs.",
+      "highlights": [
+        {
+          "title": "One Day Attachment Programme (ODAP)",
+          "detail": "Batches of 80 to 100 students from one or two schools spend 9:00 a.m. to 3:00 p.m. rotating through hands-on science labs and pavilions."
+        },
+        {
+          "title": "Sasthra Poshini & free workshops",
+          "detail": "Three-day KSCSTE teacher training since 2002 plus free subject study-material creation workshops."
+        },
+        {
+          "title": "C-SiS Nature Brigade",
+          "detail": "School environment network uniting teachers and students from 25 Kerala schools."
+        }
+      ],
+      "actionLabel": "Contact the centre to arrange a visit",
+      "actionHref": "/contact",
+      "secondaryLabel": "Explore school programmes",
+      "secondaryHref": "/programmes"
+    },
+    {
+      "id": "parents",
+      "label": "Parents",
+      "accent": "sun",
+      "heading": "Structured science discovery beyond textbooks",
+      "summary": "Your child works directly with microscopes, chemical reagents, telescopes, mathematical models, and an 11,000-book science library guided by subject instructors.",
+      "highlights": [
+        {
+          "title": "Mid-summer STDP (Classes 4–9)",
+          "detail": "Intensive April and May vacation batches nurturing scientific aptitude through guided laboratory work."
+        },
+        {
+          "title": "Young Scientist Forum (Classes 5–10)",
+          "detail": "Meets every second and fourth Saturday for experiments and sessions led by university and invited experts."
+        },
+        {
+          "title": "Dedicated subject instructors",
+          "detail": "Supervised by full-time instructors across Physics, Chemistry, Biology, Mathematics, STEM, and Astronomy."
+        }
+      ],
+      "actionLabel": "Contact the centre for enquiries",
+      "actionHref": "/contact",
+      "secondaryLabel": "Meet our team",
+      "secondaryHref": "/people"
+    },
+    {
+      "id": "students",
+      "label": "Students",
+      "accent": "green",
+      "heading": "Touch the instruments and test ideas yourself",
+      "summary": "For students in classes 4 to 10: peer through microscopes, build STEM projects, try outdoor science park models, and explore space and mathematics.",
+      "highlights": [
+        {
+          "title": "See & Believe laboratories",
+          "detail": "Test blood groups, view cheek and plant cells, explore reactions in Chemistry, and test optical and physical apparatus."
+        },
+        {
+          "title": "Young Scientist Forum (YSF)",
+          "detail": "Join fellow young scientists twice a month on Saturdays for practical experiments and expert talks."
+        },
+        {
+          "title": "Science Park, Pavilions & Library",
+          "detail": "Explore play models outdoors, visit the ISRO and IEEE Scientia pavilions, and read from 11,000 science books."
+        }
+      ],
+      "actionLabel": "Explore all 11 labs and stations",
+      "actionHref": "/labs",
+      "secondaryLabel": "See campus photos",
+      "secondaryHref": "/gallery"
+    }
+  ],
+  "mission": [
+    "Foster a scientific attitude and aptitude in students, strengthening the scientific foundation of society.",
+    "Popularise science through science communication.",
+    "Meet society's needs in science and technology by sharing scientific expertise."
+  ],
+  "vision": "Mould a Generation with Scientific Vigor and Temperament by imparting Scientific Knowledge to Society.",
+  "storySummary": "The 77th annual session of the Indian Science Congress (ISC) was held at CUSAT from 1 to 7 January 1990 with the theme \"Science in Society\". To carry that idea forward for school children and teachers, CUSAT established the Centre for Science in Society (C-SiS) in 1991.",
+  "timeline": [
+    {
+      "year": "1990",
+      "title": "77th Indian Science Congress at CUSAT",
+      "description": "Held from 1 to 7 January 1990 on the theme \"Science in Society\", inspiring a permanent science centre."
+    },
+    {
+      "year": "1991",
+      "title": "C-SiS established at CUSAT",
+      "description": "Founded on the CUSAT campus in Kalamassery, Kochi, to make science hands-on and joyful for children."
+    },
+    {
+      "year": "2002",
+      "title": "Sasthra Poshini training begins",
+      "description": "Annual 3-day KSCSTE-supported training programme for high school teachers begins at the centre."
+    },
+    {
+      "year": "2021",
+      "title": "C-SiS Nature Brigade inaugurated",
+      "description": "Launched on 23 February 2021 with teachers and students from 25 Kerala schools."
+    },
+    {
+      "year": "2022",
+      "title": "Young Scientist Forum (YSF) begins",
+      "description": "Initiated in August 2022 for classes 5 to 10 on the second and fourth Saturday of every month."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-3);
+  }
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--space-10);
+  }
+}
+
+.section-light {
+  background-color: var(--light);
+  color: var(--ink);
+}
+
+.section-white {
+  background-color: var(--white);
+  color: var(--ink);
+}
+
+.section-ink {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+.section-header {
+  margin-bottom: var(--space-4);
+}
+
+.section-lead {
+  font-size: var(--text-lead);
+  color: var(--light-muted);
+  max-width: 62ch;
+}
+
+.on-dark .section-lead {
+  color: var(--on-dark-muted);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.col-span-12 {
+  grid-column: span 12;
+}
+
+@media (min-width: 768px) {
+  .md-col-6 {
+    grid-column: span 6;
+  }
+  .md-col-4 {
+    grid-column: span 4;
+  }
+  .md-col-8 {
+    grid-column: span 8;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-col-4 {
+    grid-column: span 4;
+  }
+  .lg-col-5 {
+    grid-column: span 5;
+  }
+  .lg-col-6 {
+    grid-column: span 6;
+  }
+  .lg-col-7 {
+    grid-column: span 7;
+  }
+  .lg-col-8 {
+    grid-column: span 8;
+  }
+}
+
+.panel-light {
+  background-color: var(--white);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-panel);
+  padding: var(--space-3);
+}
+
+.panel-dark {
+  background-color: var(--ink-elevated);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--radius-panel);
+  padding: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .panel-light,
+  .panel-dark {
+    padding: var(--space-4);
+  }
+}
+
+.muted {
+  color: var(--light-muted);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.stack-sm > * + * {
+  margin-top: var(--space-1);
+}
+
+.stack-md > * + * {
+  margin-top: var(--space-2);
+}
+
+.stack-lg > * + * {
+  margin-top: var(--space-3);
+}
+
+/* Clip mask reveal target (safe without JS: visible by default, animated via GSAP) */
+.clip-reveal {
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+}

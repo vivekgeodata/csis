@@ -1,0 +1,361 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import programmesData from '../content/programmes.json';
+import siteData from '../content/site.json';
+import { resolveImage } from '../utils/assets';
+import Icon from '../components/Icon.astro';
+
+const items = programmesData.programmes.map((p) => ({
+  ...p,
+  imgMeta: resolveImage(p.image),
+}));
+const classes = [4, 5, 6, 7, 8, 9, 10];
+---
+
+<BaseLayout
+  title="Programmes — Centre for Science in Society (C-SiS), CUSAT"
+  description="Find your C-SiS programme by school class (4 to 10): One Day Attachment Programme (ODAP), STDP, and Young Scientist Forum (YSF)."
+>
+  <PageBanner
+    title="Student programmes"
+    lead={programmesData.intro}
+    breadcrumbLabel="Programmes"
+    accent="sun"
+    diagram="atom"
+  />
+
+  <section class="section section-light" aria-labelledby="picker-heading">
+    <div class="container">
+      <div class="picker-panel panel-light" data-reveal="zoom">
+        <div class="picker-header">
+          <div>
+            <h2 id="picker-heading">Find your programme by class</h2>
+            <p class="muted">Select a student's class (4 to 10) to see which programmes match.</p>
+          </div>
+          <p class="picker-status" id="picker-status" aria-live="polite">
+            Showing all 3 programmes (Classes 4 to 10)
+          </p>
+        </div>
+
+        <div class="class-pills" role="group" aria-label="Filter programmes by school class">
+          <button type="button" class="class-pill" data-class-filter="all" aria-pressed="true">
+            All classes (4–10)
+          </button>
+          {
+            classes.map((cls) => (
+              <button type="button" class="class-pill" data-class-filter={String(cls)} aria-pressed="false">
+                Class {cls}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="prog-grid" id="programmes-list" data-reveal="stagger">
+        {
+          items.map((prog) => (
+            <article
+              id={prog.id}
+              class="panel-light prog-card tilt-card"
+              data-accent={prog.accent}
+              data-min={prog.classMin}
+              data-max={prog.classMax}
+            >
+              <div class:list={['prog-layout', { 'has-media': Boolean(prog.imgMeta) }]}>
+                <div class="stack-md">
+                  <div class="prog-title-row">
+                    <span class="prog-badge" data-accent={prog.accent}>{prog.shortName}</span>
+                    <span class="prog-class-pill">{prog.audienceTag}</span>
+                  </div>
+                  <h3>{prog.name}</h3>
+
+                  <dl class="prog-meta">
+                    <div>
+                      <dt>Who</dt>
+                      <dd>{prog.who}</dd>
+                    </div>
+                    <div>
+                      <dt>When</dt>
+                      <dd>{prog.when}</dd>
+                    </div>
+                  </dl>
+
+                  <p>{prog.whatHappens}</p>
+
+                  <ul class="prog-details-list">
+                    {prog.details.map((line) => <li>{line}</li>)}
+                  </ul>
+
+                  <div class="prog-contact-box" data-accent={prog.accent}>
+                    <p>
+                      <strong>Contact the centre to arrange a visit or confirm schedules and fees:</strong>
+                    </p>
+                    <p class="cluster">
+                      <a href={siteData.contact.phones[0].href} class="contact-inline">
+                        <Icon name="phone" size={16} />
+                        {siteData.contact.phones[0].display}
+                      </a>
+                      <a href={`mailto:${siteData.contact.email}`} class="contact-inline">
+                        <Icon name="mail" size={16} />
+                        {siteData.contact.email}
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
+                {prog.imgMeta && (
+                  <div class="prog-media clip-reveal">
+                    <Image
+                      src={prog.imgMeta}
+                      alt={prog.alt}
+                      width={560}
+                      widths={[360, 560]}
+                      sizes="(max-width: 900px) 100vw, 460px"
+                      loading="lazy"
+                      class="prog-img"
+                    />
+                  </div>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .picker-panel {
+    margin-bottom: var(--space-4);
+    border-top: 4px solid var(--electric);
+  }
+
+  .picker-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .picker-header h2 {
+    font-size: var(--text-h3);
+    margin-bottom: 0.25rem;
+  }
+
+  .picker-header p {
+    margin: 0;
+  }
+
+  .picker-status {
+    font-weight: 700;
+    color: var(--electric);
+    font-size: var(--text-sm);
+  }
+
+  .class-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .class-pill {
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--light-border);
+    background-color: var(--light);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .class-pill:hover {
+    border-color: var(--electric);
+  }
+
+  .class-pill[aria-pressed='true'] {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--sun);
+  }
+
+  .prog-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .prog-card {
+    scroll-margin-top: 6rem;
+    border-left: 5px solid var(--accent-text, var(--electric));
+  }
+
+  .prog-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .prog-layout.has-media {
+      grid-template-columns: 1.25fr 0.9fr;
+    }
+  }
+
+  .prog-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .prog-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--ink);
+    color: var(--accent, var(--cyan));
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-sm);
+  }
+
+  .prog-class-pill {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--accent-text, var(--electric));
+  }
+
+  .prog-meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2);
+    background-color: var(--light);
+    border: 1px solid var(--light-border);
+    border-radius: var(--radius-control);
+    max-width: none;
+  }
+
+  @media (min-width: 640px) {
+    .prog-meta {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .prog-meta dt {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--accent-text, var(--electric));
+  }
+
+  .prog-meta dd {
+    margin: 0.125rem 0 0;
+  }
+
+  .prog-details-list {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .prog-contact-box {
+    padding: var(--space-2);
+    background-color: var(--light);
+    border-left: 4px solid var(--accent-text, var(--electric));
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  }
+
+  .prog-contact-box p {
+    margin-bottom: 0.375rem;
+  }
+
+  .prog-contact-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .contact-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-weight: 700;
+  }
+
+  .prog-media {
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+  }
+
+  .prog-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  function setupClassPicker() {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-class-filter]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#programmes-list .prog-card'));
+    const status = document.getElementById('picker-status');
+    if (buttons.length === 0 || cards.length === 0) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function filterByClass(val: string) {
+      let visibleCount = 0;
+      const shownCards: HTMLElement[] = [];
+
+      cards.forEach((card) => {
+        const min = Number(card.dataset.min || '4');
+        const max = Number(card.dataset.max || '10');
+        const match = val === 'all' || (Number(val) >= min && Number(val) <= max);
+        card.hidden = !match;
+        if (match) {
+          visibleCount++;
+          shownCards.push(card);
+        }
+      });
+
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.classFilter === val));
+      });
+
+      if (status) {
+        status.textContent =
+          val === 'all'
+            ? `Showing all ${visibleCount} programmes (Classes 4 to 10)`
+            : `Showing ${visibleCount} ${visibleCount === 1 ? 'programme' : 'programmes'} for Class ${val}`;
+      }
+
+      if (!prefersReduced && shownCards.length > 0) {
+        gsap.fromTo(
+          shownCards,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.classFilter) filterByClass(btn.dataset.classFilter);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupClassPicker);
+</script>

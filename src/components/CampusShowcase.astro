@@ -1,0 +1,244 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { resolveImage } from '../utils/assets';
+import Icon from './Icon.astro';
+
+const buildingImg = resolveImage('campus/campus-4.png');
+const scienceParkImg = resolveImage('labs/science-park.jpg');
+const signImg = resolveImage('campus/campus-2.png');
+
+const posterOpt = buildingImg
+  ? await getImage({ src: buildingImg, width: 1200, format: 'webp' })
+  : null;
+---
+
+<section class="section section-light campus-section" aria-labelledby="campus-heading">
+  <div class="container">
+    <div class="campus-header">
+      <h2 id="campus-heading" data-reveal="lines">
+        <span class="reveal-line">Science park &amp; CUSAT campus</span>
+      </h2>
+      <p class="section-lead">
+        An open-air science park, exhibition pavilions, and purpose-built laboratories set in the green Cochin University of Science and Technology campus.
+      </p>
+    </div>
+
+    <div class="campus-stage" data-reveal="clip">
+      <video
+        id="campus-aerial-video"
+        class="campus-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={posterOpt?.src}
+        aria-label="Aerial drone view of the Centre for Science in Society building and landscaped campus at CUSAT"
+      >
+        <source src="/video/csis-campus.mp4" type="video/mp4" />
+      </video>
+
+      <div class="campus-overlay">
+        <div class="campus-caption-card">
+          <p class="campus-caption-title">12/A, CUSAT Campus, Kalamassery</p>
+          <p class="campus-caption-sub">Real aerial footage of the C-SiS main building, entrance garden, and outdoor learning wing.</p>
+        </div>
+        <button
+          type="button"
+          id="campus-video-toggle"
+          class="btn btn-ghost-dark campus-video-btn"
+          aria-pressed="false"
+        >
+          <Icon name="pause" size={18} />
+          <span id="campus-video-btn-text">Pause video</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="campus-pair" data-reveal="stagger">
+      {
+        scienceParkImg && (
+          <figure class="campus-fig panel-light tilt-card" data-accent="green">
+            <div class="clip-reveal">
+              <Image
+                src={scienceParkImg}
+                alt="School students exploring outdoor play-model science exhibits in the C-SiS Science Park"
+                width={640}
+                widths={[380, 640]}
+                sizes="(max-width: 768px) 100vw, 560px"
+                loading="lazy"
+                class="campus-fig-img"
+              />
+            </div>
+            <figcaption>
+              <strong>Outdoor Science Park</strong>
+              <span class="muted">Play models demonstrating mechanics, forces, and everyday science principles outdoors.</span>
+            </figcaption>
+          </figure>
+        )
+      }
+
+      {
+        signImg && (
+          <figure class="campus-fig panel-light tilt-card" data-accent="cyan">
+            <div class="clip-reveal">
+              <Image
+                src={signImg}
+                alt="Bilingual Malayalam and English C-SiS entrance signage and lawn lettering"
+                width={640}
+                widths={[380, 640]}
+                sizes="(max-width: 768px) 100vw, 560px"
+                loading="lazy"
+                class="campus-fig-img"
+              />
+            </div>
+            <figcaption>
+              <strong lang="ml">ശാസ്ത്രസമൂഹകേന്ദ്രം · C-SiS</strong>
+              <span class="muted">Welcoming students, teachers, and families to CUSAT since 1991.</span>
+            </figcaption>
+          </figure>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .campus-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .campus-stage {
+    position: relative;
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    max-height: 540px;
+    width: 100%;
+    background-color: var(--ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .campus-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: campus-slow-zoom 24s ease-in-out infinite alternate;
+  }
+
+  @keyframes campus-slow-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.07);
+    }
+  }
+
+  .campus-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-2) var(--space-3);
+    background: linear-gradient(to top, rgba(8, 12, 40, 0.92), rgba(8, 12, 40, 0.45), transparent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--white);
+  }
+
+  .campus-caption-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-h3);
+    color: var(--white);
+    margin: 0 0 0.2rem;
+  }
+
+  .campus-caption-sub {
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  .campus-pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .campus-pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .campus-fig {
+    margin: 0;
+    padding: var(--space-2);
+    border-bottom: 4px solid var(--accent, var(--electric));
+  }
+
+  .campus-fig-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+  }
+
+  .campus-fig figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: var(--space-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .campus-video {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function setupCampusVideo() {
+    const video = document.getElementById('campus-aerial-video') as HTMLVideoElement | null;
+    const toggle = document.getElementById('campus-video-toggle') as HTMLButtonElement | null;
+    const label = document.getElementById('campus-video-btn-text');
+    if (!video || !toggle || !label) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let userPaused = prefersReduced;
+
+    function sync() {
+      if (!video || !toggle || !label) return;
+      if (userPaused) {
+        video.pause();
+        label.textContent = 'Play video';
+        toggle.setAttribute('aria-pressed', 'true');
+      } else {
+        video.play().catch(() => {});
+        label.textContent = 'Pause video';
+        toggle.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    sync();
+
+    toggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      sync();
+    });
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) video.pause();
+        else if (!userPaused) video.play().catch(() => {});
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(video);
+  }
+
+  document.addEventListener('astro:page-load', setupCampusVideo);
+</script>

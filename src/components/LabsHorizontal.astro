@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import labsData from '../content/labs.json';
+import { resolveImage } from '../utils/assets';
+import LabDiagram from './LabDiagram.astro';
+import Icon from './Icon.astro';
+
+const labs = labsData.labs.map((lab) => ({
+  ...lab,
+  imgMeta: resolveImage(lab.image),
+}));
+---
+
+<section class="section section-light labs-pin-section" id="labs-horizontal-section" aria-labelledby="labs-home-heading">
+  <div class="container labs-top">
+    <div>
+      <h2 id="labs-home-heading" data-reveal="lines">
+        <span class="reveal-line">See &amp; Believe laboratories</span>
+      </h2>
+      <p class="section-lead">{labsData.intro}</p>
+    </div>
+    <a href="/labs" class="btn btn-electric">
+      Explore all 11 stations
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </div>
+
+  <div class="labs-viewport" id="labs-viewport">
+    <div class="labs-track" id="labs-track">
+      {
+        labs.map((lab, idx) => (
+          <article class="lab-slide on-dark tilt-card" data-accent={lab.accent}>
+            <div class="lab-slide-media">
+              {lab.imgMeta ? (
+                <Image
+                  src={lab.imgMeta}
+                  alt={lab.alt}
+                  width={680}
+                  widths={[420, 680]}
+                  sizes="(max-width: 900px) 85vw, 520px"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  class="lab-slide-img"
+                />
+              ) : (
+                <div class="lab-slide-diagram-fallback">
+                  <LabDiagram type={lab.diagram} size={76} />
+                  <p class="lab-fallback-note">{lab.name} learning station</p>
+                </div>
+              )}
+              <span class="lab-slide-num" aria-hidden="true">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div class="lab-slide-body">
+              <div class="lab-slide-head">
+                <div>
+                  <span class="lab-pill" data-accent={lab.accent}>{lab.category}</span>
+                  <h3>{lab.name}</h3>
+                </div>
+                <LabDiagram type={lab.diagram} size={46} />
+              </div>
+              <p class="lab-slide-desc">{lab.shortDescription}</p>
+              <a href={`/labs#${lab.slug}`} class="lab-slide-link">
+                Open {lab.name.toLowerCase()}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .labs-pin-section {
+    overflow: hidden;
+  }
+
+  .labs-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .labs-viewport {
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-inline: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+
+  @media (min-width: 1024px) {
+    .labs-viewport {
+      overflow: hidden;
+      padding-inline: max(var(--space-3), calc((100vw - var(--container-max)) / 2 + var(--space-3)));
+    }
+  }
+
+  .labs-track {
+    display: flex;
+    gap: var(--space-3);
+    width: max-content;
+  }
+
+  .lab-slide {
+    scroll-snap-align: start;
+    width: min(84vw, 390px);
+    flex-shrink: 0;
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    border: 1.5px solid var(--accent, var(--cyan));
+    background:
+      radial-gradient(80% 60% at 90% 10%, var(--accent-soft), transparent 70%),
+      var(--ink);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 44px rgba(8, 12, 40, 0.16);
+  }
+
+  @media (min-width: 1024px) {
+    .lab-slide {
+      width: 470px;
+    }
+  }
+
+  .lab-slide-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background-color: var(--ink-elevated);
+    overflow: hidden;
+  }
+
+  .lab-slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lab-slide-diagram-fallback {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: var(--space-3);
+    background: radial-gradient(circle at center, var(--accent-soft), var(--ink-elevated) 75%);
+  }
+
+  .lab-fallback-note {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--white);
+    margin: 0;
+  }
+
+  .lab-slide-num {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(8, 12, 40, 0.85);
+    color: var(--accent, var(--cyan));
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-sm);
+  }
+
+  .lab-slide-body {
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+  }
+
+  .lab-slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .lab-slide-head h3 {
+    margin: 0.35rem 0 0;
+  }
+
+  .lab-pill {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent, var(--cyan));
+  }
+
+  .lab-slide-desc {
+    color: var(--on-dark-muted);
+    margin: 0;
+    flex: 1;
+  }
+
+  .lab-slide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--accent, var(--cyan)) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .labs-viewport {
+      overflow-x: auto;
+    }
+
+    .labs-track {
+      width: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      max-width: var(--container-max);
+      margin-inline: auto;
+    }
+
+    .lab-slide {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function setupLabsPin() {
+    const section = document.getElementById('labs-horizontal-section');
+    const viewport = document.getElementById('labs-viewport');
+    const track = document.getElementById('labs-track');
+    if (!section || !viewport || !track) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || window.innerWidth < 1024) return;
+
+    const totalScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    if (totalScroll <= 0) return;
+
+    gsap.to(track, {
+      x: -totalScroll,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 90px',
+        end: () => `+=${totalScroll}`,
+        pin: true,
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+      },
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupLabsPin);
+</script>

@@ -1,0 +1,168 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import JourneyTimeline from '../components/JourneyTimeline.astro';
+import homeData from '../content/home.json';
+import siteData from '../content/site.json';
+import { resolveImage } from '../utils/assets';
+import Icon from '../components/Icon.astro';
+
+const buildingImg = resolveImage('campus/campus-4.png');
+const signImg = resolveImage('campus/campus-2.png');
+const groupImg = resolveImage('campus/about_group_img.png');
+---
+
+<BaseLayout
+  title="Our story — Centre for Science in Society (C-SiS), CUSAT"
+  description="Founded in 1991 following the 77th Indian Science Congress at CUSAT, C-SiS makes science hands-on and accessible for school students, teachers, and the public."
+>
+  <PageBanner
+    title="Our story"
+    lead="From the 77th Indian Science Congress at CUSAT in 1990 to over three decades of hands-on science for Kerala's children."
+    breadcrumbLabel="About"
+    accent="violet"
+    diagram="orbit"
+  />
+
+  <section class="section section-light" aria-labelledby="origin-heading">
+    <div class="container grid-12 origin-grid">
+      <div class="col-span-12 lg-col-6 stack-md" data-reveal="slide-left">
+        <h2 id="origin-heading" data-reveal="lines">
+          <span class="reveal-line">Born from “Science in Society”</span>
+        </h2>
+        <p>{homeData.storySummary}</p>
+        <p>
+          Established in 1991 on the Cochin University of Science and Technology (CUSAT) campus, C-SiS was created to make science learning enjoyable by letting children touch, test, and observe the scientific principles they read about in school textbooks.
+        </p>
+        <p>
+          Alongside school laboratory visits and student projects, the centre hosts seminars, quiz programmes, institutional and university department visits, teacher training workshops, and community science outreach.
+        </p>
+      </div>
+
+      <div class="col-span-12 lg-col-6 story-photos" data-reveal="stagger">
+        {
+          buildingImg && (
+            <figure class="story-figure panel-light tilt-card" data-accent="violet">
+              <div class="clip-reveal">
+                <Image
+                  src={buildingImg}
+                  alt="Front facade of the Centre for Science in Society building at CUSAT with landscaped entrance"
+                  width={640}
+                  widths={[400, 640]}
+                  sizes="(max-width: 900px) 100vw, 560px"
+                  loading="eager"
+                  class="story-img"
+                />
+              </div>
+              <figcaption class="muted">Main C-SiS building on the CUSAT campus, Kalamassery, Kochi.</figcaption>
+            </figure>
+          )
+        }
+        <div class="story-photo-pair">
+          {
+            signImg && (
+              <figure class="story-figure panel-light tilt-card" data-accent="cyan">
+                <div class="clip-reveal">
+                  <Image
+                    src={signImg}
+                    alt="Centre for Science in Society sign in Malayalam and English along the campus driveway"
+                    width={420}
+                    widths={[280, 420]}
+                    sizes="(max-width: 900px) 50vw, 270px"
+                    loading="lazy"
+                    class="story-img"
+                  />
+                </div>
+                <figcaption class="muted">Bilingual Malayalam and English entrance signage.</figcaption>
+              </figure>
+            )
+          }
+          {
+            groupImg && (
+              <figure class="story-figure panel-light tilt-card" data-accent="green">
+                <div class="clip-reveal">
+                  <Image
+                    src={groupImg}
+                    alt="Participants, instructors, and guests gathered on the C-SiS campus"
+                    width={420}
+                    widths={[280, 420]}
+                    sizes="(max-width: 900px) 50vw, 270px"
+                    loading="lazy"
+                    class="story-img"
+                  />
+                </div>
+                <figcaption class="muted">Participants and faculty at C-SiS, CUSAT.</figcaption>
+              </figure>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <JourneyTimeline />
+
+  <section class="section section-light" aria-labelledby="campus-note-heading">
+    <div class="container grid-12">
+      <div class="col-span-12 lg-col-8 panel-light stack-md" data-reveal="zoom">
+        <h2 id="campus-note-heading">Plan a visit or ask about our work</h2>
+        <p>
+          Teachers, parents, and researchers interested in visiting our campus laboratories, Children's Science Library, or Science Park can reach the centre directly by phone or email.
+        </p>
+        <div class="cluster">
+          <a href="/programmes" class="btn btn-electric">
+            Explore programmes
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a href="/contact" class="btn btn-ghost-light">Contact the centre</a>
+          <a href={`mailto:${siteData.contact.email}`} class="btn btn-ghost-light">
+            <Icon name="mail" size={18} />
+            {siteData.contact.email}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .origin-grid {
+    align-items: start;
+  }
+
+  .story-photos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .story-photo-pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 520px) {
+    .story-photo-pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .story-figure {
+    margin: 0;
+    padding: var(--space-2);
+  }
+
+  .story-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+  }
+
+  .story-figure figcaption {
+    font-size: var(--text-sm);
+    padding-top: 0.625rem;
+  }
+</style>

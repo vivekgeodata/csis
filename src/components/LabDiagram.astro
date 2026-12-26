@@ -1,0 +1,163 @@
+---
+interface Props {
+  type: string;
+  size?: number;
+}
+
+const { type, size = 48 } = Astro.props;
+---
+
+<span class="lab-diagram" style={`width:${size}px;height:${size}px;`} aria-hidden="true">
+  {
+    type === 'atom' && (
+      <svg viewBox="0 0 64 64" class="diag-svg diag-atom" fill="none" stroke="currentColor" stroke-width="2">
+        <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-28 32 32)" />
+        <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(28 32 32)" />
+        <circle cx="32" cy="32" r="4.5" fill="currentColor" />
+        <circle cx="52" cy="21" r="3" fill="currentColor" class="orbit-dot" />
+      </svg>
+    )
+  }
+  {
+    type === 'flask' && (
+      <svg viewBox="0 0 64 64" class="diag-svg diag-flask" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 12h16M26 12v14L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L38 26V12" />
+        <path d="M18 42h28" stroke-opacity="0.7" />
+        <circle cx="28" cy="36" r="2.2" fill="currentColor" class="bubble b1" />
+        <circle cx="36" cy="32" r="1.8" fill="currentColor" class="bubble b2" />
+        <circle cx="32" cy="24" r="1.6" fill="currentColor" class="bubble b3" />
+      </svg>
+    )
+  }
+  {
+    type === 'helix' && (
+      <svg viewBox="0 0 64 64" class="diag-svg diag-helix" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <g class="helix-spin">
+          <path d="M20 10c0 12 24 12 24 22s-24 10-24 22" />
+          <path d="M44 10c0 12-24 12-24 22s24 10 24 22" stroke-opacity="0.65" />
+          <line x1="23" y1="18" x2="41" y2="18" />
+          <line x1="21" y1="32" x2="43" y2="32" />
+          <line x1="23" y1="46" x2="41" y2="46" />
+        </g>
+      </svg>
+    )
+  }
+  {
+    type === 'geometry' && (
+      <svg viewBox="0 0 64 64" class="diag-svg diag-geometry" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <polygon points="32,10 54,48 10,48" class="geo-draw" />
+        <circle cx="32" cy="35" r="12" stroke-opacity="0.7" class="geo-circle" />
+      </svg>
+    )
+  }
+  {
+    type === 'orbit' && (
+      <svg viewBox="0 0 64 64" class="diag-svg diag-orbit" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="32" cy="32" r="6" fill="currentColor" />
+        <circle cx="32" cy="32" r="15" stroke-dasharray="4 4" class="orbit-ring-1" />
+        <circle cx="32" cy="32" r="24" stroke-opacity="0.65" class="orbit-ring-2" />
+        <circle cx="56" cy="32" r="3" fill="currentColor" class="orbit-planet" />
+      </svg>
+    )
+  }
+  {
+    type === 'wave' && (
+      <svg viewBox="0 0 64 64" class="diag-svg diag-wave" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M8 32c6-14 12-14 16 0s10 14 16 0 10-14 16 0" class="wave-line" />
+        <circle cx="32" cy="32" r="22" stroke-opacity="0.35" />
+      </svg>
+    )
+  }
+</span>
+
+<style>
+  .lab-diagram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent, var(--cyan));
+    flex-shrink: 0;
+  }
+
+  .diag-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .diag-atom {
+    animation: diag-spin 12s linear infinite;
+  }
+
+  .diag-orbit .orbit-ring-1 {
+    transform-origin: 32px 32px;
+    animation: diag-spin 14s linear infinite;
+  }
+
+  .diag-orbit .orbit-planet {
+    transform-origin: 32px 32px;
+    animation: diag-spin 6s linear infinite;
+  }
+
+  .diag-flask .bubble {
+    animation: diag-rise 2.4s ease-in infinite;
+  }
+  .diag-flask .b2 {
+    animation-delay: 0.7s;
+  }
+  .diag-flask .b3 {
+    animation-delay: 1.4s;
+  }
+
+  .diag-helix .helix-spin {
+    transform-origin: 32px 32px;
+    animation: diag-sway 4s ease-in-out infinite alternate;
+  }
+
+  .diag-geometry .geo-draw {
+    stroke-dasharray: 140;
+    animation: diag-dash 4.5s ease-in-out infinite alternate;
+  }
+
+  .diag-wave .wave-line {
+    stroke-dasharray: 90;
+    animation: diag-dash 3.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes diag-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes diag-sway {
+    from {
+      transform: scaleX(0.92);
+    }
+    to {
+      transform: scaleX(1.06);
+    }
+  }
+
+  @keyframes diag-rise {
+    0% {
+      transform: translateY(6px);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes diag-dash {
+    from {
+      stroke-dashoffset: 36;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

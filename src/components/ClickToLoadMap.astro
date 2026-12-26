@@ -1,0 +1,105 @@
+---
+import siteData from '../content/site.json';
+import Icon from './Icon.astro';
+---
+
+<div class="map-box panel-light" data-click-map>
+  <div class="map-placeholder" data-map-placeholder>
+    <div class="map-icon" aria-hidden="true">
+      <Icon name="map-pin" size={32} />
+    </div>
+    <h3>CUSAT campus location</h3>
+    <p class="muted">
+      The interactive Google Map loads only when you click below, keeping the page fast and light on mobile data.
+    </p>
+    <div class="cluster">
+      <button
+        type="button"
+        class="btn btn-electric"
+        data-load-map-btn
+        data-embed-url={siteData.contact.mapEmbedUrl}
+      >
+        <Icon name="map" size={18} />
+        Load campus map
+      </button>
+      <a
+        href={siteData.contact.mapUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost-light"
+      >
+        Open in Google Maps
+        <Icon name="external-link" size={16} />
+      </a>
+    </div>
+  </div>
+  <div class="map-frame-wrap" data-map-frame-wrap hidden></div>
+</div>
+
+<style>
+  .map-box {
+    padding: 0;
+    overflow: hidden;
+    border-top: 4px solid var(--cyan-text);
+  }
+
+  .map-placeholder {
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .map-placeholder {
+      padding: var(--space-4);
+    }
+  }
+
+  .map-icon {
+    color: var(--cyan-text);
+  }
+
+  .map-placeholder h3,
+  .map-placeholder p {
+    margin: 0;
+  }
+
+  .map-frame-wrap {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background-color: var(--light);
+  }
+
+  .map-frame-wrap :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>
+
+<script>
+  function setupClickMap() {
+    document.querySelectorAll('[data-click-map]').forEach((box) => {
+      const btn = box.querySelector<HTMLButtonElement>('[data-load-map-btn]');
+      const placeholder = box.querySelector<HTMLElement>('[data-map-placeholder]');
+      const wrap = box.querySelector<HTMLElement>('[data-map-frame-wrap]');
+
+      btn?.addEventListener('click', () => {
+        const url = btn.dataset.embedUrl;
+        if (!url || !wrap || !placeholder) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.title = 'Map showing Centre for Science in Society (C-SiS), CUSAT, Kochi';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        wrap.appendChild(iframe);
+        placeholder.hidden = true;
+        wrap.hidden = false;
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupClickMap);
+</script>

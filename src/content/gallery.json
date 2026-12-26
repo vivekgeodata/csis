@@ -1,0 +1,75 @@
+{
+  "intro": "Real photographs from the Centre for Science in Society campus, laboratories, workshops, and outreach programmes at CUSAT.",
+  "photos": [
+    {
+      "id": "campus-building",
+      "title": "C-SiS main building and landscaped entrance",
+      "caption": "Main building of the Centre for Science in Society on the CUSAT campus, Kalamassery.",
+      "image": "campus/campus-4.png",
+      "alt": "Front facade of the cream-and-terracotta Centre for Science in Society building at CUSAT with circular garden"
+    },
+    {
+      "id": "campus-sign",
+      "title": "C-SiS campus entrance sign",
+      "caption": "Bilingual Malayalam and English entrance signage along the C-SiS driveway.",
+      "image": "campus/campus-2.png",
+      "alt": "Centre for Science in Society sign in Malayalam and English beside white lawn lettering on the campus driveway"
+    },
+    {
+      "id": "see-believe-bench",
+      "title": "Chemistry Lab session",
+      "caption": "Students performing practical chemistry experiments with instructor guidance.",
+      "image": "labs/chemistrylab.jpg",
+      "alt": "Instructor guiding school students performing chemistry experiments with flasks and reagents at C-SiS"
+    },
+    {
+      "id": "science-park",
+      "title": "Outdoor Science Park",
+      "caption": "Students exploring mechanical principles on outdoor play models.",
+      "image": "labs/science-park.jpg",
+      "alt": "School students trying outdoor play-model science exhibits in the C-SiS Science Park"
+    },
+    {
+      "id": "isro-pavilion",
+      "title": "ISRO & Science Pavilion",
+      "caption": "Visiting students inside the illuminated space and science exhibition pavilion.",
+      "image": "labs/science-pavilions.jpg",
+      "alt": "Students seated inside the illuminated ISRO and Science Pavilion at C-SiS"
+    },
+    {
+      "id": "biology-session",
+      "title": "Biology Lab & specimen collection",
+      "caption": "Students exploring anatomical models and preserved biological specimens.",
+      "image": "labs/biologylab.jpg",
+      "alt": "Instructor and students in the C-SiS Biology Lab beside shelves of preserved specimens and an anatomical torso model"
+    },
+    {
+      "id": "science-library",
+      "title": "Children's Science Library",
+      "caption": "Reading tables and shelves housing over 11,000 popular science books and journals.",
+      "image": "labs/science-library.jpg",
+      "alt": "Students reading at tables beside glass-fronted bookshelves in the C-SiS Children's Science Library"
+    },
+    {
+      "id": "ysf-seminar",
+      "title": "Young Scientist Forum session",
+      "caption": "Students attending an expert talk and interactive discussion in the seminar hall.",
+      "image": "campus/young_scientist_forum_img.jpg",
+      "alt": "Students seated in the C-SiS seminar room during a Young Scientist Forum session"
+    },
+    {
+      "id": "workshop-models",
+      "title": "Hands-on model workshop",
+      "caption": "Students and instructors assembling science craft models during an indoor workshop.",
+      "image": "campus/campus-3.png",
+      "alt": "Students and instructors building science models together at tables in a green-walled C-SiS workshop room"
+    },
+    {
+      "id": "csis-group",
+      "title": "C-SiS community and participants",
+      "caption": "Participants, instructors, and guests gathered on the C-SiS campus.",
+      "image": "campus/about_group_img.png",
+      "alt": "Group photograph of participants, instructors, and guests at C-SiS CUSAT"
+    }
+  ]
+}

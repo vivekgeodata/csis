@@ -1,0 +1,64 @@
+{
+  "intro": "Every C-SiS programme centres on direct observation and experimentation in our campus laboratories. Contact the centre directly by phone or email to enquire about upcoming batches, dates, and fee confirmation.",
+  "programmes": [
+    {
+      "id": "odap",
+      "shortName": "ODAP",
+      "name": "One Day Attachment Programme",
+      "accent": "cyan",
+      "classMin": 4,
+      "classMax": 10,
+      "audienceTag": "School batches (80–100 students)",
+      "who": "Batches of 80 to 100 students from one or two schools, accompanied by teachers",
+      "when": "Module M1-ODAP: 9:00 a.m. to 3:00 p.m. (advance date arrangement required)",
+      "whatHappens": "A full day at C-SiS where school groups rotate through hands-on science lab sessions, pavilions, and the science park.",
+      "details": [
+        "Batch size: 80 to 100 students from one or two schools.",
+        "Module M1-ODAP schedule: 9:00 a.m. to 3:00 p.m.",
+        "Published cost-share fee: Rs 150 per student; advance facility reservation listed as Rs 1,000 by money order (please confirm current fees and remittance process with the centre).",
+        "Contact the centre to arrange a date and confirm details for other modules."
+      ],
+      "image": null,
+      "alt": ""
+    },
+    {
+      "id": "stdp",
+      "shortName": "STDP",
+      "name": "Science Talent and Total Capacity Development Programme",
+      "accent": "sun",
+      "classMin": 4,
+      "classMax": 9,
+      "audienceTag": "Classes 4 to 9",
+      "who": "Students in classes 4 to 9 with a special aptitude for science",
+      "when": "Mid-summer batch: first week of April to end of April; second batch from first week of May for schools with May vacation",
+      "whatHappens": "An intensive vacation programme in the centre's laboratories building conceptual clarity, curiosity, and experimental skill.",
+      "details": [
+        "Eligibility: Students in classes 4 to 9 with an aptitude for science.",
+        "April mid-summer programme: starts in the first week of April and continues until the end of the month.",
+        "May vacation batch: starts in the first week of May for schools on May vacation (contact the centre for exact closing dates).",
+        "Over 1,410 students have participated in STDP since 2016."
+      ],
+      "image": null,
+      "alt": ""
+    },
+    {
+      "id": "ysf",
+      "shortName": "YSF",
+      "name": "Young Scientist Forum",
+      "accent": "green",
+      "classMin": 5,
+      "classMax": 10,
+      "audienceTag": "Classes 5 to 10",
+      "who": "Students in classes 5 to 10",
+      "when": "Second and fourth Saturday of every month (initiated August 2022)",
+      "whatHappens": "First-hand experiments and observation in specially arranged laboratories, alongside interactive classes by subject experts.",
+      "details": [
+        "Eligibility: Students in classes 5 to 10.",
+        "Schedule: Conducted every second and fourth Saturday of the month, ongoing since August 2022.",
+        "Activities: Practical experiments in C-SiS laboratories paired with expert sessions to deepen scientific aptitude."
+      ],
+      "image": "campus/young_scientist_forum_img.jpg",
+      "alt": "Students seated in the C-SiS seminar room during a Young Scientist Forum session with speakers at the front"
+    }
+  ]
+}

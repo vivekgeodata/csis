@@ -1,0 +1,105 @@
+{
+  "intro": "Beyond daily school visits, C-SiS partners with schools, universities, local bodies, and science agencies across Kerala to train teachers, build school eco-clubs, and bring practical science to communities.",
+  "filters": ["All", "Teachers", "Students", "Public", "Environment"],
+  "activities": [
+    {
+      "id": "stream-workshop-2022",
+      "title": "Creative workshop on STREAM centres",
+      "dateLabel": "11–12 August 2022",
+      "sortKey": "2022-08-11",
+      "categories": ["Teachers"],
+      "partner": "Samagra Shiksha Kerala (SSK) under the World Bank-aided STARS project",
+      "summary": "Two-day workshop held at C-SiS on designing and developing hands-on STREAM learning centres in schools.",
+      "image": "activities/creative_workshop.jpg",
+      "alt": "Participants collaborating during the Creative Workshop on STREAM centres at C-SiS"
+    },
+    {
+      "id": "world-environment-day-2022",
+      "title": "World Environment Day collegiate quiz",
+      "dateLabel": "5 June 2022",
+      "sortKey": "2022-06-05",
+      "categories": ["Students", "Environment"],
+      "partner": "CUSAT Green Initiative Cell",
+      "summary": "State-level collegiate quiz competition on \"Nature Conservation\" held at the C-SiS Seminar Hall with participation from more than 50 colleges.",
+      "image": "activities/environmental_day.jpg",
+      "alt": "Students and organisers at the World Environment Day state-level quiz in the C-SiS Seminar Hall"
+    },
+    {
+      "id": "little-scientist-2022",
+      "title": "Little Scientist Programme",
+      "dateLabel": "3 May 2022",
+      "sortKey": "2022-05-03",
+      "categories": ["Students"],
+      "partner": "Rural Science and Technology Center, Thuruthikara",
+      "summary": "Outreach science programme for students conducted at Government Technical High School, Mulanthuruthy.",
+      "image": "activities/little_scientist.jpg",
+      "alt": "Students engaged in the Little Scientist Programme at Government Technical High School, Mulanthuruthy"
+    },
+    {
+      "id": "water-clinic-2022",
+      "title": "Water Clinic",
+      "dateLabel": "10 March 2022",
+      "sortKey": "2022-03-10",
+      "categories": ["Public", "Environment"],
+      "partner": "Department of Chemical Oceanography (CUSAT) and Edappally Vadakkum Bhagam Service Cooperative Bank",
+      "summary": "Well water quality testing and public awareness programme for residents in the Edappally area using C-SiS water testing kits.",
+      "image": "activities/water_clinic.jpg",
+      "alt": "Water quality testing and community awareness session during the Edappally Water Clinic"
+    },
+    {
+      "id": "nature-brigade-2021",
+      "title": "C-SiS Nature Brigade",
+      "dateLabel": "Inaugurated 23 February 2021",
+      "sortKey": "2021-02-23",
+      "categories": ["Teachers", "Students", "Environment"],
+      "partner": "25 participating schools across Kerala",
+      "summary": "School environment club inaugurated by CUSAT Vice-Chancellor Dr. K. N. Madhusoodanan, uniting teachers and students from 25 schools.",
+      "image": "activities/nature_brigade.png",
+      "alt": "Inauguration of the C-SiS Nature Brigade environment club with participating school members"
+    },
+    {
+      "id": "led-repair-2020",
+      "title": "LED repair training for the public",
+      "dateLabel": "24–26 November 2020",
+      "sortKey": "2020-11-24",
+      "categories": ["Public"],
+      "partner": "Ezhikkara Panchayath and Palliackal Service Cooperative Bank",
+      "summary": "Three-day hands-on vocational training in LED bulb repair for women from low-income families.",
+      "image": "activities/training_led.jpg",
+      "alt": "Women participants learning LED bulb assembly and repair during the three-day C-SiS training"
+    },
+    {
+      "id": "science-video-competition-2020",
+      "title": "Science teaching video competition",
+      "dateLabel": "Online learning period (2020)",
+      "sortKey": "2020-04-01",
+      "categories": ["Teachers"],
+      "partner": "School science and mathematics teachers",
+      "summary": "Competition inviting school science and maths teachers to create clear teaching videos during the Covid-19 online learning period.",
+      "image": "activities/science_vid_comp.jpg",
+      "alt": "Award and recognition moment from the Science Teaching Video Competition for school teachers"
+    },
+    {
+      "id": "sasthra-poshini",
+      "title": "Sasthra Poshini teacher training",
+      "dateLabel": "Annual, since 2002",
+      "sortKey": "2002-01-01",
+      "categories": ["Teachers"],
+      "partner": "Kerala State Council for Science, Technology and Environment (KSCSTE)",
+      "summary": "Yearly 3-day hands-on science training programme for high school teachers, welcoming around 50 to 60 participants each year.",
+      "image": "activities/sasthra_poshini_img.jpg",
+      "alt": "High school teachers participating in the Sasthra Poshini hands-on training session at C-SiS"
+    },
+    {
+      "id": "study-material-workshops",
+      "title": "Study material designing and creation workshops",
+      "dateLabel": "Periodic (advance registration)",
+      "sortKey": "2001-01-01",
+      "categories": ["Teachers"],
+      "partner": "Free workshops for school teachers",
+      "summary": "Free workshops in Physics, Chemistry, Biology, and Mathematics helping teachers design practical classroom and lab learning aids.",
+      "image": "labs/chemistrylab.jpg",
+      "alt": "Practical laboratory workbench setting at C-SiS used during teacher training sessions"
+    }
+  ]
+}

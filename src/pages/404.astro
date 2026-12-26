@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Page not found — Centre for Science in Society (C-SiS), CUSAT"
+  description="The page you requested could not be found on the Centre for Science in Society, CUSAT website."
+>
+  <PageBanner
+    title="Page not found"
+    lead="Sorry, we could not find the page you were looking for."
+    breadcrumbLabel="404"
+    accent="coral"
+    diagram="wave"
+  />
+
+  <section class="section section-light">
+    <div class="container stack-md">
+      <p>Return to the home page or jump directly to our programmes, laboratories, or contact details.</p>
+      <div class="cluster">
+        <a href="/" class="btn btn-sun">
+          <Icon name="home" size={18} />
+          Back to Home
+        </a>
+        <a href="/programmes" class="btn btn-electric">Explore programmes</a>
+        <a href="/labs" class="btn btn-ghost-light">View labs</a>
+        <a href="/contact" class="btn btn-ghost-light">Contact the centre</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,126 @@
+{
+  "intro": "Our \"See & Believe\" laboratories and campus learning stations let children handle instruments, observe phenomena directly, and connect school science with everyday life.",
+  "labs": [
+    {
+      "slug": "physics-lab",
+      "name": "Physics lab",
+      "category": "See & Believe Lab",
+      "accent": "cyan",
+      "diagram": "atom",
+      "shortDescription": "Hands-on physical science for primary and high school students, guided by trained instructors.",
+      "fullDescription": "Equipped for primary and high school students to test physical science principles directly rather than memorising them. Trained instructors guide children to experience how everyday phenomena connect to foundational physics, nurturing curiosity in both experimental and theoretical science.",
+      "image": "labs/physicslab.jpg",
+      "alt": "Students working with apparatus on benches inside the C-SiS Physics Lab"
+    },
+    {
+      "slug": "chemistry-lab",
+      "name": "Chemistry lab",
+      "category": "See & Believe Lab",
+      "accent": "coral",
+      "diagram": "flask",
+      "shortDescription": "Syllabus experiments with reagents and equipment students may not otherwise access at school.",
+      "fullDescription": "Because schools often face shortages of chemicals and glassware, students rarely get to carry out reactions themselves. C-SiS bridges this gap by letting students conduct school-syllabus chemistry experiments safely in a dedicated laboratory and observe chemical changes first-hand.",
+      "image": "labs/chemistrylab.jpg",
+      "alt": "Students performing chemistry experiments at laboratory benches inside the C-SiS Chemistry Lab"
+    },
+    {
+      "slug": "maths-lab",
+      "name": "Maths lab",
+      "category": "See & Believe Lab",
+      "accent": "violet",
+      "diagram": "geometry",
+      "shortDescription": "Hands-on models that make mathematics engaging; supports the \"Legacy of Kerala Mathematics\" project.",
+      "fullDescription": "Transforms classroom mathematics into tactile exploration through models, puzzles, and teaching gadgets. C-SiS leads the Kerala Government's \"Legacy of Kerala Mathematics\" project—honouring the tradition from Sangamagrama Madhavan to Ramanujan—and supports state-level scholarship talent identification.",
+      "image": null,
+      "alt": ""
+    },
+    {
+      "slug": "biology-lab",
+      "name": "Biology lab",
+      "category": "See & Believe Lab",
+      "accent": "green",
+      "diagram": "helix",
+      "shortDescription": "Blood group testing, observing cells and stomata under a microscope, fermentation, and specimen study.",
+      "fullDescription": "Students learn life sciences by doing: testing their own blood group and viewing RBCs, WBCs, and platelets under microscopes, examining plant stomata, cheek and skin tissue cells, observing Lactobacillus turning milk into curd, yeast fermentation, and studying preserved specimens.",
+      "image": "labs/biologylab.jpg",
+      "alt": "Students and instructor in the C-SiS Biology Lab beside shelves of preserved specimens and an anatomical torso model"
+    },
+    {
+      "slug": "stem-lab",
+      "name": "STEM lab",
+      "category": "See & Believe Lab",
+      "accent": "electric",
+      "diagram": "geometry",
+      "shortDescription": "Project-based learning on real-world problems, mainly for secondary students.",
+      "fullDescription": "Connects Science, Technology, Engineering, and Mathematics through inquiry-based group projects. Designed especially for secondary students to develop creative problem solving, design thinking, and practical solutions for local and sustainable development challenges.",
+      "image": "labs/stemlab.jpg",
+      "alt": "Students collaborating on hands-on engineering and science projects in the C-SiS STEM Lab"
+    },
+    {
+      "slug": "astro-lab",
+      "name": "Astro lab",
+      "category": "See & Believe Lab",
+      "accent": "sun",
+      "diagram": "orbit",
+      "shortDescription": "Astronomy for students and the public, connecting sky observation with science and dispelling superstitions.",
+      "fullDescription": "Introduces students and the public to celestial objects, planetary motion, and sky observation, integrating astronomy with physics, mathematics, and weather science while helping dispel superstitions surrounding celestial phenomena.",
+      "image": "labs/astrolab.jpg",
+      "alt": "Astronomy models, telescope, and expanding universe displays inside the C-SiS Astro Lab"
+    },
+    {
+      "slug": "media-lab",
+      "name": "Media lab",
+      "category": "See & Believe Lab",
+      "accent": "coral",
+      "diagram": "wave",
+      "shortDescription": "Exploring digital technologies and giving students hands-on experience creating media content.",
+      "fullDescription": "Introduces students to modern digital communication tools and provides practical experience in planning, recording, and producing educational media content.",
+      "image": "labs/medialab.jpg",
+      "alt": "Studio and digital media production workspace in the C-SiS Media Lab"
+    },
+    {
+      "slug": "science-park",
+      "name": "Science park",
+      "category": "Outdoor & Campus Station",
+      "accent": "green",
+      "diagram": "orbit",
+      "shortDescription": "Outdoor play models on the C-SiS grounds that demonstrate science principles in action.",
+      "fullDescription": "An open-air learning space on the C-SiS campus where children interact with life-sized play models and mechanical exhibits that demonstrate everyday physics and mechanics through play.",
+      "image": "labs/science-park.jpg",
+      "alt": "School students trying outdoor play-model science exhibits in the C-SiS Science Park"
+    },
+    {
+      "slug": "science-pavilions",
+      "name": "Science pavilions",
+      "category": "Campus Exhibition",
+      "accent": "sun",
+      "diagram": "atom",
+      "shortDescription": "Dedicated exhibition pavilions: Physics, Biology, IEEE Scientia, and ISRO Pavilion.",
+      "fullDescription": "Permanent thematic exhibit halls housing the Physics Pavilion, Biology Pavilion, IEEE Scientia exhibit, and the ISRO Pavilion with illuminated space and rocketry displays for visiting students.",
+      "image": "labs/science-pavilions.jpg",
+      "alt": "Students seated inside the illuminated ISRO and Science Pavilion at C-SiS"
+    },
+    {
+      "slug": "computer-lab",
+      "name": "Computer lab",
+      "category": "Campus Station",
+      "accent": "cyan",
+      "diagram": "geometry",
+      "shortDescription": "Practical computer familiarity including email, internet use, and multimedia learning.",
+      "fullDescription": "Provides hands-on digital literacy facilities including email, internet navigation, and multimedia tools for visiting students and community learners.",
+      "image": null,
+      "alt": ""
+    },
+    {
+      "slug": "childrens-science-library",
+      "name": "Children's science library",
+      "category": "Campus Station",
+      "accent": "violet",
+      "diagram": "wave",
+      "shortDescription": "About 11,000 popular science books and journals alongside 300 educational CDs.",
+      "fullDescription": "A dedicated reading room housing a rare collection of roughly 11,000 popular science books, science journals including Scientific American archives, and 300 educational CDs for curious young readers.",
+      "image": "labs/science-library.jpg",
+      "alt": "Students reading at tables beside glass-fronted bookshelves in the C-SiS Children's Science Library"
+    }
+  ]
+}

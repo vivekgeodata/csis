@@ -1,0 +1,183 @@
+---
+import programmesData from '../content/programmes.json';
+import Icon from './Icon.astro';
+
+const { programmes } = programmesData;
+---
+
+<section class="section section-ink on-dark stack-section" aria-labelledby="programmes-home-heading">
+  <div class="container">
+    <div class="stack-header">
+      <div>
+        <h2 id="programmes-home-heading" data-reveal="lines">
+          <span class="reveal-line">Three core programmes</span>
+        </h2>
+        <p class="section-lead">From one-day school visits to summer research camps and Saturday forums.</p>
+      </div>
+      <a href="/programmes" class="btn btn-sun">
+        Find your programme
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+
+    <div class="stack-cards" id="programmes-stack-cards">
+      {
+        programmes.map((item, idx) => (
+          <article
+            class="stack-card panel-dark tilt-card"
+            data-accent={item.accent}
+            style={`--stack-index:${idx};`}
+          >
+            <div class="stack-card-top">
+              <span class="stack-badge" data-accent={item.accent}>{item.shortName}</span>
+              <span class="stack-audience">{item.audienceTag}</span>
+            </div>
+
+            <h3>{item.name}</h3>
+
+            <dl class="stack-matrix">
+              <div>
+                <dt>Who</dt>
+                <dd>{item.who}</dd>
+              </div>
+              <div>
+                <dt>When</dt>
+                <dd>{item.when}</dd>
+              </div>
+              <div>
+                <dt>What happens</dt>
+                <dd>{item.whatHappens}</dd>
+              </div>
+            </dl>
+
+            <div class="cluster stack-actions">
+              <a href={`/programmes#${item.id}`} class="btn btn-electric">
+                Full details
+                <Icon name="arrow-right" size={16} />
+              </a>
+              <a href="/contact" class="btn btn-ghost-dark">
+                Contact the centre
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .stack-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .stack-card {
+    position: sticky;
+    top: calc(92px + var(--stack-index, 0) * 20px);
+    border: 1.5px solid var(--accent, var(--cyan));
+    background:
+      radial-gradient(65% 75% at 95% 5%, var(--accent-soft), transparent 68%),
+      #0f153b;
+    box-shadow: 0 24px 56px rgba(4, 6, 22, 0.55);
+  }
+
+  .stack-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+  }
+
+  .stack-badge {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-sm);
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent, var(--cyan));
+    color: var(--ink);
+  }
+
+  .stack-audience {
+    font-weight: 600;
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+  }
+
+  .stack-matrix {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 var(--space-3);
+    max-width: none;
+  }
+
+  @media (min-width: 768px) {
+    .stack-matrix {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
+
+  .stack-matrix dt {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--accent, var(--cyan));
+    margin-bottom: 0.25rem;
+  }
+
+  .stack-matrix dd {
+    margin: 0;
+    color: var(--on-dark-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-card {
+      position: static;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function setupStackCards() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#programmes-stack-cards .stack-card'));
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      gsap.to(card, {
+        scale: 0.96,
+        opacity: 0.88,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: next,
+          start: 'top 80%',
+          end: 'top 20%',
+          scrub: true,
+        },
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupStackCards);
+</script>

@@ -1,0 +1,223 @@
+---
+import { Image } from 'astro:assets';
+import activitiesData from '../content/activities.json';
+import { resolveImage } from '../utils/assets';
+import Icon from './Icon.astro';
+
+const activities = activitiesData.activities.map((item) => ({
+  ...item,
+  imgMeta: resolveImage(item.image),
+}));
+---
+
+<section class="section section-light marquee-section" aria-labelledby="activities-home-heading">
+  <div class="container marquee-top">
+    <div>
+      <h2 id="activities-home-heading" data-reveal="lines">
+        <span class="reveal-line">Recent extension activities</span>
+      </h2>
+      <p class="section-lead">Outreach workshops, teacher training, Water Clinics, and school environment clubs across Kerala.</p>
+    </div>
+
+    <div class="cluster">
+      <button
+        type="button"
+        id="marquee-toggle-btn"
+        class="btn btn-ghost-light"
+        aria-pressed="false"
+      >
+        <Icon name="pause" size={18} />
+        <span id="marquee-toggle-text">Pause strip</span>
+      </button>
+      <a href="/extension-activities" class="btn btn-electric">
+        All 9 activities
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </div>
+
+  <div class="marquee-viewport" id="activities-marquee" data-paused="false">
+    <ul class="marquee-track">
+      {
+        activities.map((item) => (
+          <li class="marquee-card panel-light tilt-card" data-accent={item.categories.includes('Environment') ? 'green' : 'electric'}>
+            {item.imgMeta && (
+              <div class="marquee-media">
+                <Image
+                  src={item.imgMeta}
+                  alt={item.alt}
+                  width={420}
+                  widths={[280, 420]}
+                  sizes="320px"
+                  loading="lazy"
+                  class="marquee-img"
+                />
+              </div>
+            )}
+            <div class="marquee-body">
+              <span class="marquee-date">{item.dateLabel}</span>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.summary}</p>
+            </div>
+          </li>
+        ))
+      }
+      <!-- Duplicate visual strip for seamless infinite loop (hidden from assistive tech) -->
+      {
+        activities.map((item) => (
+          <li class="marquee-card panel-light marquee-clone" aria-hidden="true" data-accent={item.categories.includes('Environment') ? 'green' : 'electric'}>
+            {item.imgMeta && (
+              <div class="marquee-media">
+                <Image
+                  src={item.imgMeta}
+                  alt=""
+                  width={420}
+                  widths={[280, 420]}
+                  sizes="320px"
+                  loading="lazy"
+                  class="marquee-img"
+                />
+              </div>
+            )}
+            <div class="marquee-body">
+              <span class="marquee-date">{item.dateLabel}</span>
+              <p class="marquee-clone-title">{item.title}</p>
+              <p class="muted">{item.summary}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .marquee-section {
+    overflow: hidden;
+  }
+
+  .marquee-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .marquee-viewport {
+    width: 100%;
+    overflow-x: auto;
+    padding-inline: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+
+  .marquee-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    display: flex;
+    gap: var(--space-3);
+    width: max-content;
+    animation: museum-marquee 48s linear infinite;
+  }
+
+  .marquee-viewport:hover .marquee-track,
+  .marquee-viewport:focus-within .marquee-track,
+  .marquee-viewport[data-paused='true'] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes museum-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee-card {
+    width: min(82vw, 330px);
+    flex-shrink: 0;
+    padding: 0;
+    overflow: hidden;
+    border-top: 4px solid var(--accent, var(--electric));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .marquee-media {
+    aspect-ratio: 16 / 10;
+    background-color: var(--ink);
+    overflow: hidden;
+  }
+
+  .marquee-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .marquee-body {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+
+  .marquee-date {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-text, var(--electric));
+    margin-bottom: 0.25rem;
+  }
+
+  .marquee-body h3,
+  .marquee-clone-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 0 0 0.5rem;
+  }
+
+  .marquee-body p:last-child {
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+
+    .marquee-clone {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function setupMarquee() {
+    const viewport = document.getElementById('activities-marquee');
+    const btn = document.getElementById('marquee-toggle-btn') as HTMLButtonElement | null;
+    const text = document.getElementById('marquee-toggle-text');
+    if (!viewport || !btn || !text) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      btn.hidden = true;
+      return;
+    }
+
+    btn.addEventListener('click', () => {
+      const nextPaused = viewport.dataset.paused !== 'true';
+      viewport.dataset.paused = String(nextPaused);
+      btn.setAttribute('aria-pressed', String(nextPaused));
+      text.textContent = nextPaused ? 'Resume strip' : 'Pause strip';
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupMarquee);
+</script>

@@ -1,0 +1,101 @@
+{
+  "intro": "C-SiS brings together university leadership, full-time subject instructors across Physics, Chemistry, Biology, and Mathematics, and technical and administrative staff.",
+  "groups": [
+    {
+      "id": "leadership",
+      "title": "Leadership",
+      "members": [
+        {
+          "name": "Dr. Shaiju P",
+          "role": "Hon. Director",
+          "initials": "SP",
+          "photo": "people/shaiju-p.jpg"
+        },
+        {
+          "name": "Dr. Abesh Reghuvaran",
+          "role": "Assistant Professor",
+          "initials": "AR",
+          "photo": "people/abesh-reghuvaran.jpg"
+        }
+      ]
+    },
+    {
+      "id": "instructors",
+      "title": "Instructors",
+      "subgroups": [
+        {
+          "subject": "Physics",
+          "members": [
+            { "name": "Janesh K", "role": "Instructor — Physics", "initials": "JK", "photo": "people/janesh-k.jpg" },
+            { "name": "Gopakumar P", "role": "Instructor — Physics", "initials": "GP", "photo": "people/gopakumar-p.jpg" },
+            { "name": "Sinju Mathew", "role": "Instructor — Physics", "initials": "SM", "photo": "people/sinju-mathew.jpg" },
+            { "name": "Saritha KS", "role": "Instructor — Physics", "initials": "SK", "photo": "people/saritha-ks.jpg" },
+            { "name": "Neethu Sahadevan", "role": "Instructor — Physics", "initials": "NS", "photo": "people/neethu-sahadevan.jpg" }
+          ]
+        },
+        {
+          "subject": "Chemistry",
+          "members": [
+            { "name": "Ciya Abdulla", "role": "Instructor — Chemistry", "initials": "CA", "photo": "people/ciya-abdulla.jpg" }
+          ]
+        },
+        {
+          "subject": "Biology",
+          "members": [
+            { "name": "Thresia Regimol T.T", "role": "Instructor — Biology", "initials": "TR", "photo": "people/thresia-regimol.jpg" },
+            { "name": "Dr. Bindu Bhaskaran", "role": "Instructor — Biology", "initials": "BB", "photo": "people/bindu-bhaskaran.jpg" }
+          ]
+        },
+        {
+          "subject": "Maths",
+          "members": [
+            { "name": "Athira K B", "role": "Instructor — Maths", "initials": "AK", "photo": "people/athira-kb.jpg" },
+            { "name": "Anu Prakash", "role": "Instructor — Maths", "initials": "AP", "photo": "people/anu-prakash.jpg" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office-and-support",
+      "title": "Office and support",
+      "members": [
+        {
+          "name": "Krishna Chandra C S",
+          "role": "Assistant Section Officer",
+          "initials": "KC",
+          "photo": null
+        },
+        {
+          "name": "Rahul Das P. K",
+          "role": "Technical Staff on Contract",
+          "initials": "RD",
+          "photo": "people/rahul-das.png"
+        },
+        {
+          "name": "Reshma K R",
+          "role": "Instructor on Project Office Duty",
+          "initials": "RK",
+          "photo": "people/reshma-kr.jpg"
+        },
+        {
+          "name": "Nisha K A",
+          "role": "Instructor on Project Office Duty",
+          "initials": "NK",
+          "photo": "people/nisha-ka.jpg"
+        },
+        {
+          "name": "Jissy K. G",
+          "role": "Instructor on Project Office Duty",
+          "initials": "JG",
+          "photo": "people/jissy-kg.jpg"
+        },
+        {
+          "name": "Jasmine K. H",
+          "role": "Office and Supporting Staff",
+          "initials": "JK",
+          "photo": "people/jasmine-kh.jpg"
+        }
+      ]
+    }
+  ]
+}

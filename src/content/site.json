@@ -1,0 +1,29 @@
+{
+  "name": "Centre for Science in Society (C-SiS)",
+  "shortName": "C-SiS",
+  "university": "Cochin University of Science and Technology (CUSAT)",
+  "cusatUrl": "https://cusat.ac.in/",
+  "foundedYear": 1991,
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/our-story" },
+    { "label": "Programmes", "href": "/programmes" },
+    { "label": "Labs", "href": "/labs" },
+    { "label": "Extension activities", "href": "/extension-activities" },
+    { "label": "People", "href": "/people" },
+    { "label": "Gallery", "href": "/gallery" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "contact": {
+    "address": "12/A, Centre for Science in Society (C-SiS), Cochin University of Science and Technology, Kochi 682 022, Kerala, India",
+    "phones": [
+      { "display": "+91-484-2575039", "href": "tel:+914842575039" },
+      { "display": "+91-484-2575552", "href": "tel:+914842575552" }
+    ],
+    "fax": "+91-484-2575552",
+    "email": "c-sis@cusat.ac.in",
+    "mapUrl": "https://goo.gl/maps/VnCBCx9daauB51uY9",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Centre+for+Science+in+Society+CUSAT+Kochi&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    "contactPrompt": "Contact the centre by phone or email to arrange a school visit, enquire about programmes, or confirm schedules and fees."
+  }
+}

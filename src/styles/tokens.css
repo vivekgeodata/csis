@@ -1,0 +1,65 @@
+:root {
+  /* Interactive Science Museum Palette */
+  --ink: #080C28;
+  --ink-elevated: #10163E;
+  --ink-card: #131B4B;
+  --ink-border: rgba(167, 139, 250, 0.24);
+  --light: #F6F7FF;
+  --white: #FFFFFF;
+  --light-border: #DDE2F5;
+  --light-muted: #454D6B;
+
+  /* Vivid Subject & Brand Accents */
+  --electric: #5B3FE0;
+  --electric-hover: #4B30C7;
+  --cyan: #22D3EE;
+  --violet: #A78BFA;
+  --green: #5EE6A0;
+  --coral: #FF7A70;
+  --sun: #FFC53D;
+  --sun-hover: #FFD162;
+
+  /* WCAG AA Text Versions on Light Surfaces */
+  --cyan-text: #0E7490;
+  --coral-text: #C2362F;
+  --sun-text: #8A5A00;
+  --green-text: #12763F;
+  --violet-text: #5B3FE0;
+
+  /* Dark Surface Copy */
+  --on-dark-muted: #C6CDE6;
+
+  /* Typography */
+  --font-heading: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Anek Malayalam Variable', system-ui, -apple-system, sans-serif;
+  --font-body: 'Figtree Variable', 'Figtree', 'Anek Malayalam Variable', system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-sm: clamp(0.9375rem, 0.91rem + 0.14vw, 1rem);
+  --text-body: clamp(1.0625rem, 1.03rem + 0.18vw, 1.125rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.42vw, 1.375rem);
+  --text-h3: clamp(1.25rem, 1.14rem + 0.55vw, 1.625rem);
+  --text-h2: clamp(1.875rem, 1.45rem + 2vw, 3rem);
+  --text-h1: clamp(2.35rem, 1.75rem + 3vw, 4.25rem);
+  --text-hero: clamp(2.75rem, 7vw, 6.5rem);
+  --text-stat: clamp(2.125rem, 1.7rem + 1.75vw, 3.125rem);
+
+  /* 8px Spacing Scale & Grid */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-10: 5.5rem;
+  --container-max: 1240px;
+  --measure-max: 68ch;
+
+  /* Radii & Transitions */
+  --radius-control: 8px;
+  --radius-panel: 18px;
+  --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+}
