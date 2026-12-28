@@ -36,38 +36,30 @@
     ]
   },
   "impact": {
-    "heading": "Three decades of curiosity at CUSAT",
+    "heading": "Thirty five years of curiosity at CUSAT",
     "sinceLabel": "Since 1991",
-    "note": "Values reflect the statistics displayed on the centre's published counters; confirm pairings directly with C-SiS.",
+    "note": "Celebrating hands-on student visits, teacher programmes, and intensive STDP batches at CUSAT.",
     "metrics": [
       {
         "id": "students-visited",
-        "target": 235000,
-        "display": "235,000+",
+        "target": 250000,
+        "display": "250,000+",
         "suffix": "+",
         "label": "Students visited",
         "accent": "cyan"
       },
       {
-        "id": "teachers-accompanied",
-        "target": 3200,
-        "display": "3,200+",
+        "id": "teachers-visited",
+        "target": 3500,
+        "display": "3,500+",
         "suffix": "+",
-        "label": "Teachers accompanied",
+        "label": "Teachers visited",
         "accent": "coral"
       },
       {
-        "id": "schools-visited",
-        "target": 11500,
-        "display": "11,500+",
-        "suffix": "+",
-        "label": "Schools visited",
-        "accent": "violet"
-      },
-      {
         "id": "stdp-students",
-        "target": 1410,
-        "display": "1,410+",
+        "target": 2500,
+        "display": "2,500+",
         "suffix": "+",
         "label": "STDP students since 2016",
         "accent": "sun"
@@ -79,20 +71,28 @@
       "id": "schools",
       "label": "Schools",
       "accent": "cyan",
-      "heading": "Bring a batch of students or join teacher training",
-      "summary": "Schools across Kerala visit C-SiS for full-day See & Believe lab sessions (ODAP), annual KSCSTE Sasthra Poshini training, and Nature Brigade clubs.",
+      "heading": "Join our Experiential Learning Programmes",
+      "summary": "Students are invited for experiential learning, See and Believe lab sessions, Life skill training and Nature interactions.",
       "highlights": [
         {
           "title": "One Day Attachment Programme (ODAP)",
           "detail": "Batches of 80 to 100 students from one or two schools spend 9:00 a.m. to 3:00 p.m. rotating through hands-on science labs and pavilions."
         },
         {
-          "title": "Sasthra Poshini & free workshops",
-          "detail": "Three-day KSCSTE teacher training since 2002 plus free subject study-material creation workshops."
+          "title": "Science Talent and Total Capacity Development Programme (STDP)",
+          "detail": "Mid-summer vacation batches (Classes 4–9) nurturing scientific aptitude through guided laboratory work."
+        },
+        {
+          "title": "Two days residential Science Camp for High School Students",
+          "detail": ""
+        },
+        {
+          "title": "Teachers' training course",
+          "detail": "Three-day KSCSTE Sasthra Poshini training since 2002 plus free subject study-material creation workshops."
         },
         {
           "title": "C-SiS Nature Brigade",
-          "detail": "School environment network uniting teachers and students from 25 Kerala schools."
+          "detail": "School environment network uniting teachers and students."
         }
       ],
       "actionLabel": "Contact the centre to arrange a visit",

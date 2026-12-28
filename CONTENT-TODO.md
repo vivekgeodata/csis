@@ -2,14 +2,15 @@
 
 Items listed below were either missing, truncated, or inconsistent on the live `https://c-sis.cusat.ac.in/` site and were intentionally omitted or flagged rather than invented.
 
-## 1. Impact Figures (Confirmation Needed)
-The live site displays four figures, but the school/teacher pairing (`11,500+ Schools Visited` vs `3,200+ Teachers Accompanied`) needs verification before publishing. All four entries are stored in `src/content/home.json`, with only the STDP count shown publicly for now:
-- [ ] Verify label and figure: `235,000+` (`Students Visited`)
-- [ ] Verify label and figure: `11,500+` (`Schools Visited`)
-- [ ] Verify label and figure: `3,200+` (`Teachers Accompanied`)
-- Confirmed and displayed: `1,410+ students in STDP since 2016`
+## 1. Impact Figures
+Updated per centre confirmation in `src/content/home.json`:
+- `250,000+` Students visited
+- `3,500+` Teachers visited
+- `2,500+` STDP students since 2016
+- Removed `Schools visited` metric
 
 ## 2. Programmes (Truncated or Unconfirmed Details)
+- [ ] **Two days residential Science Camp for High School Students:** Listed on the home Schools tab; supply schedule, eligibility, and description if it should also appear as a full entry on `/programmes`.
 - [ ] **ODAP Module M2-ODAP:** Live `/programmes` truncates at `M2-ODAP 10.30 a.m […]`. Confirm end time, cost-share fee, and student batch size for M2-ODAP.
 - [ ] **ODAP fees & advance remittance:** Confirm current cost-share fee (`Rs 150` per student) and `Rs 1,000` Money Order (MO) reservation process for M1-ODAP.
 - [ ] **STDP May batch:** Live `/programmes` truncates at `starts in 1st week of May and ends […]`. Confirm the exact closing week/date for the May vacation batch, and confirm fee/application details if applicable.

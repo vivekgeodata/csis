@@ -21,7 +21,7 @@ const circumference = 2 * Math.PI * radius;
     <ul class="counters-grid" data-reveal="stagger">
       {
         impact.metrics.map((metric, idx) => {
-          const fillPct = [0.92, 0.78, 0.86, 0.72][idx] ?? 0.8;
+          const fillPct = [0.92, 0.8, 0.76][idx] ?? 0.8;
           const dashOffset = circumference * (1 - fillPct);
           return (
             <li class="counter-card panel-light tilt-card" data-accent={metric.accent}>
@@ -105,9 +105,9 @@ const circumference = 2 * Math.PI * radius;
     }
   }
 
-  @media (min-width: 1080px) {
+  @media (min-width: 900px) {
     .counters-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
